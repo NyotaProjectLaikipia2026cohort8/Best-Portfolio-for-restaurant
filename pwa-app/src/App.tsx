@@ -29,9 +29,9 @@ export default function App() {
           <span><strong>LE RUSTIQUE</strong><small>BAR · RESTAURANT · ACCOMMODATION</small></span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#experience">Discover</a><a href="#amenities">Experiences</a><a href="#stay">Stay</a><a href="#guest-chat">Enquire</a>
+          <a href="#experience">Discover</a><a href="#amenities">Experiences</a><a href="#stay">Stay</a><a href="#guest-chat">Enquire</a><a href="/Best-Portfolio-for-restaurant/order/">Order online</a>
         </nav>
-        <a className="header-cta" href="#guest-chat">Plan your visit <span>↗</span></a>
+        <a className="header-cta" href="/Best-Portfolio-for-restaurant/order/">Order online <span>↗</span></a>
       </header>
 
       <section className="hero" id="welcome">
@@ -41,7 +41,7 @@ export default function App() {
           <span className="eyebrow light">A PLACE TO GATHER · NANYUKI</span>
           <h1>Come for the moment.<br /><em>Stay for the feeling.</em></h1>
           <p>Good food, relaxed outdoor moments and warm hospitality. Discover a little more of what makes Le Rustique a place to enjoy in Nanyuki.</p>
-          <div className="hero-actions"><a className="primary-link" href="#experience">Explore Le Rustique <span>↓</span></a><a className="hero-call" href="tel:+254721609601">Call +254 7216 09601</a></div>
+          <div className="hero-actions"><a className="primary-link" href="#experience">Explore Le Rustique <span>↓</span></a><a className="hero-call" href="/Best-Portfolio-for-restaurant/order/">Order burgers & wood-fired pizza ↗</a><a className="hero-call" href="tel:+254721609601">Call +254 7216 09601</a></div>
         </div>
         <div className="hero-caption"><span>01 / THE LE RUSTIQUE EXPERIENCE</span><span>1247 Along Mt. Kenya Road</span></div>
       </section>
@@ -112,7 +112,7 @@ export default function App() {
         <span className="eyebrow light">YOUR TABLE, YOUR STAY, YOUR NEXT GOOD DAY</span>
         <h2>We would love<br /><em>to welcome you.</em></h2>
         <p>Talk to our team about dining, rooms, facilities, group visits or anything you would like to know before you arrive.</p>
-        <div className="visit-actions"><a className="primary-link" href="#guest-chat">Chat with Le Rustique <span>↗</span></a><a href="tel:+254721609601">+254 7216 09601</a></div>
+        <div className="visit-actions"><a className="primary-link" href="/Best-Portfolio-for-restaurant/order/">Order food online <span>↗</span></a><a className="primary-link" href="#guest-chat">Chat with Le Rustique <span>↗</span></a><a href="tel:+254721609601">+254 7216 09601</a></div>
       </section>
 
       <section className="intro" id="guest-chat">
