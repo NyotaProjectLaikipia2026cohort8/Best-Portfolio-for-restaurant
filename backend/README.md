@@ -14,7 +14,7 @@ This branch adds a customer ordering storefront at `/order/` and connects it to 
 Follow `backend/ORDERING-INTEGRATION.md`. In summary:
 1. Add `backend/OrderingExtension.gs` to the Apps Script project containing the existing Guest Chat API source.
 2. Add the two `createOrder` and `getMyOrders` switch cases to its existing `doPost(e)`. Do not replace the existing dispatcher or any chat functions.
-3. Run `initializeLeRustiqueOrdering_()` once. It adds only `Orders`, `OrderItems` and `OrderEvents` to the existing spreadsheet.
+3. Run `initializeLeRustiqueOrdering()` once. It adds only `Orders`, `OrderItems` and `OrderEvents` to the existing spreadsheet.
 4. Deploy a new version of the existing Web App.
 5. Test existing registration, chat, media and AI functions before placing a test order.
 
