@@ -36,7 +36,7 @@ const LR_ORDER = Object.freeze({
 });
 
 /** Run manually after adding this file. Adds only new ordering sheets to the existing LR spreadsheet. */
-function initializeLeRustiqueOrdering_() {
+function initializeLeRustiqueOrdering() {
   const ss = getSpreadsheet_();
   Object.keys(LR_ORDER.HEADERS).forEach(function(name) {
     let sheet = ss.getSheetByName(name);
