@@ -42,3 +42,15 @@ Menu prices are validated server-side in `OrderingExtension.gs`; browser-submitt
 ## Payment and production boundary
 
 This stage records authenticated order requests only. M-Pesa STK Push, Daraja credentials, callback validation, payment reconciliation, kitchen staff authorization and production analytics are **not** activated by this extension. Do not describe an order as paid until a server-verified Daraja callback updates its payment record. Never collect an M-Pesa PIN or card details in the browser.
+
+## End-to-end spreadsheet verification
+
+After the ordering extension and route cases have been saved and deployed in the existing Apps Script project:
+
+1. Submit one clearly labelled test booking through an authenticated customer session. Use a note such as **TEST ONLY — DO NOT PREPARE OR CHARGE** so staff can distinguish it from a real guest request.
+2. Copy the returned order ID (format `LR-...`).
+3. In the Apps Script editor, select and run `verifyLeRustiqueOrderRecords`. Supply the exact returned ID when prompted by the function editor, or temporarily call it from a small wrapper such as `function auditLatestTest(){ Logger.log(JSON.stringify(verifyLeRustiqueOrderRecords('LR-YYMMDD-HHMMSS-ABCD'))); }` after replacing the sample with the actual ID.
+4. Confirm the audit reports `success: true` and all checks pass: one Orders row, matching OrderItems rows, at least one OrderEvents row, valid line arithmetic, reconciled subtotal/total, `BOOKING_REQUESTED`, and `NOT_STARTED` payment status.
+5. Open the three spreadsheet tabs and visually confirm that the same order ID appears in all relevant rows. Do not delete the test record until management has reviewed it; mark it clearly as a test and ensure the team does not prepare or charge it.
+
+The audit helper reports counts, totals and integrity checks only; it does not expose customer contact details. If the audit fails, retain the test record and investigate before any public release.
