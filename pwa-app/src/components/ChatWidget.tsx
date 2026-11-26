@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Bot, ImagePlus, LoaderCircle, LogOut, MessageCircle, Send, ShieldCheck, UserRound, X } from 'lucide-react';
 import {
-  API_URL, TURNSTILE_SITE_KEY, askGuestAI, clearSession, fetchMessages,
+  TURNSTILE_SITE_KEY, askGuestAI, clearSession, fetchMessages,
   fetchPrivateImage, readSession, registerCustomer, sendImageMessage, sendText,
   uploadImage, type ChatMessage, type ChatSession,
 } from '../lib/chat-api';
@@ -210,7 +210,6 @@ export default function ChatWidget() {
               </article>;
             })}
           </div>
-          <div ref={captchaRef} />
           {error && <div className="chat-error" role="alert">{error}</div>}
           <form className="composer" onSubmit={handleSend}>
             <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={e => void handleImage(e.target.files?.[0])} />
@@ -225,7 +224,6 @@ export default function ChatWidget() {
       <div ref={captchaRef} className="turnstile-mount" aria-hidden="true" />
       <div className="captcha-status">{captchaReady ? 'Anti-spam protection ready' : 'Loading anti-spam protection…'}</div>
       <button className="close-error" onClick={() => setError('')} aria-label="Dismiss error"><X size={13} /></button>
-      <span className="api-endpoint-note" aria-hidden="true">{API_URL}</span>
     </section>
   );
 }
