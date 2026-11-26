@@ -19,7 +19,7 @@ case 'getMyOrders':
   return jsonOutput(getMyOrders_(data));
 ```
 
-4. Save. Run `initializeLeRustiqueOrdering_()` manually once from the editor. Approve the requested spreadsheet permission. It adds only `Orders`, `OrderItems` and `OrderEvents` to the existing spreadsheet; it does not recreate or alter Customers, Messages, Media or AI_Log.
+4. Save. Run `initializeLeRustiqueOrdering()` manually once from the editor. Approve the requested spreadsheet permission. It adds only `Orders`, `OrderItems` and `OrderEvents` to the existing spreadsheet; it does not recreate or alter Customers, Messages, Media or AI_Log.
 5. Deploy a new version of the existing Web App deployment. Keep **Execute as: Me** and the same access policy used by the existing chat service.
 6. Test chat registration, chat messages and image retrieval before testing orders.
 
