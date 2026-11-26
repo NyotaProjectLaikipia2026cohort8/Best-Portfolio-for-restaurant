@@ -1,0 +1,31 @@
+name: PWA build check
+
+on:
+  push:
+    branches: [upgrade/react-pwa]
+    paths:
+      - "pwa-app/**"
+      - ".github/workflows/pwa-build.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "pwa-app/**"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pwa-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: pwa-app/package-lock.json
+      - run: npm install
+      - run: npm run build
