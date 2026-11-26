@@ -38,13 +38,13 @@ jobs:
         working-directory: pwa-app
         run: npm run build
 
-      - name: Publish only the /pwa/ directory to main
+      - name: Publish only the /pwa/ directory to the Pages branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          git fetch origin main
-          git worktree add /tmp/le-rustique-pages origin/main
+          git fetch origin upgrade/react-pwa
+          git worktree add /tmp/le-rustique-pages origin/upgrade/react-pwa
           mkdir -p /tmp/le-rustique-pages/pwa
           find /tmp/le-rustique-pages/pwa -mindepth 1 -maxdepth 1 -exec rm -rf {} +
           cp -R "${GITHUB_WORKSPACE}/pwa-app/dist/." /tmp/le-rustique-pages/pwa/
