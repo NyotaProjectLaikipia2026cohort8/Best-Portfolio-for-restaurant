@@ -57,6 +57,9 @@ const LR_ORDER = Object.freeze({
     'lr-orange-fizz': {name:"Sicilian Blood Orange Fizz", price:750},
     'lr-kenyan-coffee': {name:"Single-Origin Kenyan AA Coffee", price:550},
     'lr-tea': {name:"Loose-Leaf Tea Selection", price:450},
+    'lr-wine-champagne': {name:'Champagne & Sparkling Selection', price:12000},
+    'lr-wine-white': {name:'White Wine Selection', price:6500},
+    'lr-wine-red': {name:'Red Wine Selection', price:8500},
     'lr-pool-adult': {name:"Swimming Pool – Adult", price:500},
     'lr-pool-child': {name:"Swimming Pool – Child", price:250},
   }
