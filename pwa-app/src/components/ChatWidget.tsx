@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Bot, ImagePlus, LoaderCircle, LogOut, MessageCircle, Send, ShieldCheck, UserRound, X } from 'lucide-react';
 import {
   API_URL, TURNSTILE_SITE_KEY, askGuestAI, clearSession, fetchMessages,
@@ -123,7 +123,7 @@ export default function ChatWidget() {
 
   const context = useMemo(() => messages.slice(-12).map(m => `${m.name}: ${m.message || (m.messageType === 'image' ? '[shared an image]' : '')}`).join('\n').slice(-5000), [messages]);
 
-  async function handleRegister(event: React.FormEvent) {
+  async function handleRegister(event: FormEvent) {
     event.preventDefault(); setBusy(true); setError('');
     try {
       const token = await getCaptchaToken();
@@ -133,7 +133,7 @@ export default function ChatWidget() {
     finally { setBusy(false); }
   }
 
-  async function handleSend(event: React.FormEvent) {
+  async function handleSend(event: FormEvent) {
     event.preventDefault();
     const text = draft.trim();
     if (!session || !text || busy) return;
@@ -186,7 +186,6 @@ export default function ChatWidget() {
           <label>Your name<input required minLength={2} maxLength={80} value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
           <label>Email address<input required type="email" maxLength={160} value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></label>
           <label className="consent-row"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} required /><span>I agree to the use of my details to provide this guest chat service. I understand that email ownership is not verified in this initial release.</span></label>
-          <div ref={captchaRef} />
           <button className="chat-submit" disabled={busy || !consent || !captchaReady}>{busy ? <LoaderCircle className="spin" size={17} /> : <ShieldCheck size={17} />} Register securely</button>
           <p className="privacy-note">Your session is protected by a server-issued token. Please do not share sensitive payment details in chat.</p>
         </form>
@@ -223,6 +222,7 @@ export default function ChatWidget() {
         </>
       )}
       {error && !session && <div className="chat-error" role="alert">{error}</div>}
+      <div ref={captchaRef} className="turnstile-mount" aria-hidden="true" />
       <div className="captcha-status">{captchaReady ? 'Anti-spam protection ready' : 'Loading anti-spam protection…'}</div>
       <button className="close-error" onClick={() => setError('')} aria-label="Dismiss error"><X size={13} /></button>
       <span className="api-endpoint-note" aria-hidden="true">{API_URL}</span>
