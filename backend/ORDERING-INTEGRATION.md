@@ -31,7 +31,9 @@ Customers must register in the existing guest experience before placing an order
 
 ## API requests
 
-`createOrder` request fields: `action`, `customerId`, `sessionToken`, `phone`, `serviceType`, `tableNumber`, `preferredTime`, `deliveryAddress`, `notes`, `paymentMethod`, `items: [{id, quantity}]`.
+`createOrder` request fields: `action`, `customerId`, `sessionToken`, `phone`, `serviceType` (`dine-in`, `takeaway`, `delivery`, `pool`, or `dining-pool`), `tableNumber`, `preferredTime`, `deliveryAddress`, `notes`, `paymentMethod`, `items: [{id, quantity}]`.
+
+Pool bookings derive adult and child pass quantities from the guest counts entered at checkout; the page replaces manually-added pool-pass quantities with those counts to avoid double charging. The booking type is stored server-side. Order-event rows follow the `OrderEvents` header order.
 
 `getMyOrders` request fields: `action`, `customerId`, `sessionToken`.
 
