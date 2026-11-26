@@ -49,7 +49,7 @@ After the ordering extension and route cases have been saved and deployed in the
 
 1. Submit one clearly labelled test booking through an authenticated customer session. Use a note such as **TEST ONLY — DO NOT PREPARE OR CHARGE** so staff can distinguish it from a real guest request.
 2. Copy the returned order ID (format `LR-...`).
-3. In the Apps Script editor, select and run `verifyLeRustiqueOrderRecords`. Supply the exact returned ID when prompted by the function editor, or temporarily call it from a small wrapper such as `function auditLatestTest(){ Logger.log(JSON.stringify(verifyLeRustiqueOrderRecords('LR-YYMMDD-HHMMSS-ABCD'))); }` after replacing the sample with the actual ID.
+3. In the Apps Script editor, add a temporary wrapper such as `function auditLatestTest(){ Logger.log(JSON.stringify(verifyLeRustiqueOrderRecords('LR-YYMMDD-HHMMSS-ABCD'))); }`, replacing the sample with the exact returned ID, then select and run `auditLatestTest`.
 4. Confirm the audit reports `success: true` and all checks pass: one Orders row, matching OrderItems rows, at least one OrderEvents row, valid line arithmetic, reconciled subtotal/total, `BOOKING_REQUESTED`, and `NOT_STARTED` payment status.
 5. Open the three spreadsheet tabs and visually confirm that the same order ID appears in all relevant rows. Do not delete the test record until management has reviewed it; mark it clearly as a test and ensure the team does not prepare or charge it.
 
