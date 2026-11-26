@@ -20,18 +20,45 @@ const LR_ORDER = Object.freeze({
     OrderEvents: ['eventId','orderId','timestamp','actorCustomerId','eventType','details']
   },
   MENU: {
-    'lr-burger-classic': {name:'Classic Rustique Burger', price:850},
-    'lr-burger-bbq': {name:'Smoky BBQ Burger', price:980},
-    'lr-burger-chicken': {name:'Crispy Chicken Burger', price:780},
-    'lr-pizza-margherita': {name:'Wood-Fired Margherita', price:1100},
-    'lr-pizza-pepperoni': {name:'Pepperoni Fire Pizza', price:1450},
-    'lr-pizza-chicken': {name:'Chicken & Pesto Pizza', price:1450},
-    'lr-pasta': {name:'Creamy Chicken Pasta', price:1250},
-    'lr-wings': {name:'Rustique Chicken Wings', price:750},
-    'lr-fries': {name:'Seasoned Fries', price:350},
-    'lr-salad': {name:'Garden Fresh Salad', price:550},
-    'lr-lemonade': {name:'Fresh Lemonade', price:300},
-    'lr-juice': {name:'Fresh Seasonal Juice', price:350}
+    'lr-scallop': {name:"Hokkaido Scallop Carpaccio", price:1800},
+    'lr-burrata': {name:"Burrata & Heritage Heirloom Tomatoes", price:1600},
+    'lr-foie': {name:"Pan-Seared Foie Gras Terrine", price:2200},
+    'lr-octopus': {name:"Crispy Octopus & Chorizo", price:2100},
+    'lr-veloute': {name:"Wild Mushroom & Black Truffle Velouté", price:1400},
+    'lr-tartufo': {name:"Tartufo Nero Pizza", price:2600},
+    'lr-parma-fig': {name:"Prosciutto di Parma & Fig Pizza", price:2300},
+    'lr-quattro': {name:"Quattro Formaggi & Honey Pizza", price:2200},
+    'lr-seafood-pizza': {name:"Mediterranean Seafood Pizza", price:2600},
+    'lr-diavola': {name:"Spicy Diavola & Nduja Pizza", price:2400},
+    'lr-wellington': {name:"Beef Wellington", price:5200},
+    'lr-seabass': {name:"Pan-Roasted Chilean Sea Bass", price:3800},
+    'lr-lamb': {name:"Herb-Crusted Rack of Lamb", price:3600},
+    'lr-osso': {name:"Osso Buco alla Milanese", price:3400},
+    'lr-lobster': {name:"Lobster & Saffron Tagliolini", price:3900},
+    'lr-risotto': {name:"Wild Mushroom & Truffle Risotto", price:2400},
+    'lr-wagyu': {name:"Truffle & Wagyu Night", price:9500},
+    'lr-seafood-platter': {name:"Mediterranean Seafood Platter", price:6500},
+    'lr-duck': {name:"French Bistro Classics – Confit Duck", price:4200},
+    'lr-prime-rib': {name:"Prime Rib & Wine Pairing", price:6800},
+    'lr-paella': {name:"Paella de Mariscos", price:4200},
+    'lr-chateaubriand': {name:"Chateaubriand for Two", price:8500},
+    'lr-roast': {name:"Artisanal Roast Feast", price:4200},
+    'lr-tiramisu': {name:"Classic Tiramisu al Mascarpone", price:950},
+    'lr-fondant': {name:"Valrhona Dark Chocolate Fondant", price:1100},
+    'lr-brulee': {name:"Crème Brûlée à la Vanille", price:950},
+    'lr-cheesecake': {name:"Basque Burnt Cheesecake", price:1000},
+    'lr-tartlet': {name:"Lemon & Basil Tartlet", price:900},
+    'lr-negroni': {name:"Negroni Classico", price:1450},
+    'lr-french75': {name:"French 75", price:1500},
+    'lr-espresso-martini': {name:"Espresso Martini", price:1450},
+    'lr-old-fashioned': {name:"Smoked Rosemary Old Fashioned", price:1500},
+    'lr-botanical': {name:"Botanical Garden Spritz", price:750},
+    'lr-hibiscus': {name:"Spiced Hibiscus & Ginger Cooler", price:700},
+    'lr-orange-fizz': {name:"Sicilian Blood Orange Fizz", price:750},
+    'lr-kenyan-coffee': {name:"Single-Origin Kenyan AA Coffee", price:550},
+    'lr-tea': {name:"Loose-Leaf Tea Selection", price:450},
+    'lr-pool-adult': {name:"Swimming Pool – Adult", price:500},
+    'lr-pool-child': {name:"Swimming Pool – Child", price:250},
   }
 });
 
@@ -76,7 +103,7 @@ function createOrderForCustomer_(data) {
   const subtotal = items.reduce(function(sum, item) { return sum + item.lineTotal; }, 0);
   if (subtotal < 1 || subtotal > 100000) throw new Error('Order total is outside the permitted range.');
   const paymentMethod = cleanText_(data.paymentMethod, 24) || 'mpesa';
-  if (['mpesa','pay-at-restaurant'].indexOf(paymentMethod) < 0) throw new Error('Choose a valid payment preference.');
+  if (['mpesa','samsung-pay','visa','debit-credit-card','binance','pay-at-restaurant'].indexOf(paymentMethod) < 0) throw new Error('Choose a valid payment preference.');
   const orderId = 'LR-' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyMMdd-HHmmss') + '-' + Utilities.getUuid().slice(0,4).toUpperCase();
   const now = new Date();
   const lock = LockService.getScriptLock();
@@ -87,7 +114,7 @@ function createOrderForCustomer_(data) {
       orderId, now, customer.id, cellSafe_(customer.name), cellSafe_(customer.email), phone,
       service, cellSafe_(cleanText_(data.tableNumber, 30)), cleanText_(data.preferredTime, 40),
       cellSafe_(cleanText_(data.deliveryAddress, 300)), cellSafe_(cleanText_(data.notes, 500)),
-      subtotal, 0, subtotal, paymentMethod, 'NOT_STARTED', 'RECEIVED',
+      subtotal, 0, subtotal, paymentMethod, 'NOT_STARTED', 'BOOKING_REQUESTED',
       'le-rustique-order-pwa'
     ]);
     items.forEach(function(item) {
@@ -96,7 +123,7 @@ function createOrderForCustomer_(data) {
       ]);
     });
     ss.getSheetByName(LR_ORDER.SHEETS.EVENTS).appendRow([
-      newId_('ORD-EVT'), now, orderId, customer.id, 'ORDER_RECEIVED', 'Customer submitted order request.'
+      newId_('ORD-EVT'), now, orderId, customer.id, 'ORDER_RECEIVED', 'Customer submitted a pre-arrival booking request. Payment method is preference only; no payment collected.'
     ]);
   } finally {
     lock.releaseLock();
@@ -104,7 +131,7 @@ function createOrderForCustomer_(data) {
   return {
     success:true,
     order:{id:orderId, customerId:customer.id, totalKes:subtotal, currency:'KES',
-      paymentStatus:'NOT_STARTED', orderStatus:'RECEIVED'},
+      paymentStatus:'NOT_STARTED', orderStatus:'BOOKING_REQUESTED', paymentPreferenceOnly:true},
     message:'Your order request has been received. The restaurant will confirm availability and payment instructions.'
   };
 }
