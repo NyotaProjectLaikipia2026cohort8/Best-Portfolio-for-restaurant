@@ -56,4 +56,4 @@ jobs:
             exit 0
           fi
           git -C /tmp/le-rustique-pages commit -m "Publish Le Rustique PWA under /pwa"
-          git -C /tmp/le-rustique-pages push origin HEAD:main
+          git -C /tmp/le-rustique-pages push origin HEAD:upgrade/react-pwa
