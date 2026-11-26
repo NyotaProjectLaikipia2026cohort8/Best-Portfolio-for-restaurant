@@ -140,7 +140,7 @@ function lrOrderPhone_(value) {
   const raw = String(value || '').replace(/[\\s()-]/g, '');
   let phone = raw;
   if (/^0[17][0-9]{8}$/.test(raw)) phone = '254' + raw.slice(1);
-  else if (/^\\+[17][0-9]{8,14}$/.test(raw)) phone = raw.slice(1);
+  else else if (/^\\+?254[17][0-9]{8}$/.test(raw)) phone = raw.replace(/^\\+/, '');
   if (!/^254[17][0-9]{8}$/.test(phone)) throw new Error('Enter a valid Kenyan mobile number.');
   return phone;
 }
