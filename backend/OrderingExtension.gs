@@ -98,7 +98,7 @@ function createOrderForCustomer_(data) {
     const id = cleanText_(item.id, 80);
     const product = LR_ORDER.MENU[id];
     const quantity = Number(item.quantity);
-    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
       throw new Error('Your basket contains an invalid item or quantity.');
     }
     return {id:id, name:product.name, quantity:quantity, price:product.price, lineTotal:quantity * product.price};
