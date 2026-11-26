@@ -25,24 +25,24 @@ const LR_ORDER = Object.freeze({
     'lr-foie': {name:"Pan-Seared Foie Gras Terrine", price:2200},
     'lr-octopus': {name:"Crispy Octopus & Chorizo", price:2100},
     'lr-veloute': {name:"Wild Mushroom & Black Truffle Velouté", price:1400},
-    'lr-tartufo': {name:"Tartufo Nero Pizza", price:2600},
-    'lr-parma-fig': {name:"Prosciutto di Parma & Fig Pizza", price:2300},
-    'lr-quattro': {name:"Quattro Formaggi & Honey Pizza", price:2200},
-    'lr-seafood-pizza': {name:"Mediterranean Seafood Pizza", price:2600},
-    'lr-diavola': {name:"Spicy Diavola & Nduja Pizza", price:2400},
+    'lr-tartufo': {name:"Tartufo Nero Pizza", price:2100},
+    'lr-parma-fig': {name:"Prosciutto di Parma & Fig Pizza", price:1950},
+    'lr-quattro': {name:"Quattro Formaggi & Honey Pizza", price:1850},
+    'lr-seafood-pizza': {name:"Mediterranean Seafood Pizza", price:2200},
+    'lr-diavola': {name:"Spicy Diavola & Nduja Pizza", price:1900},
     'lr-wellington': {name:"Beef Wellington", price:5200},
     'lr-seabass': {name:"Pan-Roasted Chilean Sea Bass", price:3800},
     'lr-lamb': {name:"Herb-Crusted Rack of Lamb", price:3600},
     'lr-osso': {name:"Osso Buco alla Milanese", price:3400},
     'lr-lobster': {name:"Lobster & Saffron Tagliolini", price:3900},
     'lr-risotto': {name:"Wild Mushroom & Truffle Risotto", price:2400},
-    'lr-wagyu': {name:"Truffle & Wagyu Night", price:9500},
-    'lr-seafood-platter': {name:"Mediterranean Seafood Platter", price:6500},
-    'lr-duck': {name:"French Bistro Classics – Confit Duck", price:4200},
-    'lr-prime-rib': {name:"Prime Rib & Wine Pairing", price:6800},
-    'lr-paella': {name:"Paella de Mariscos", price:4200},
-    'lr-chateaubriand': {name:"Chateaubriand for Two", price:8500},
-    'lr-roast': {name:"Artisanal Roast Feast", price:4200},
+    'lr-wagyu': {name:"Truffle & Wagyu Night", price:8500},
+    'lr-seafood-platter': {name:"Mediterranean Seafood Platter", price:5800},
+    'lr-duck': {name:"French Bistro Classics – Confit Duck", price:3800},
+    'lr-prime-rib': {name:"Prime Rib & Wine Pairing", price:5500},
+    'lr-paella': {name:"Paella de Mariscos", price:3600},
+    'lr-chateaubriand': {name:"Chateaubriand for Two", price:7500},
+    'lr-roast': {name:"Artisanal Roast Feast", price:3800},
     'lr-tiramisu': {name:"Classic Tiramisu al Mascarpone", price:950},
     'lr-fondant': {name:"Valrhona Dark Chocolate Fondant", price:1100},
     'lr-brulee': {name:"Crème Brûlée à la Vanille", price:950},
@@ -55,11 +55,11 @@ const LR_ORDER = Object.freeze({
     'lr-botanical': {name:"Botanical Garden Spritz", price:750},
     'lr-hibiscus': {name:"Spiced Hibiscus & Ginger Cooler", price:700},
     'lr-orange-fizz': {name:"Sicilian Blood Orange Fizz", price:750},
-    'lr-kenyan-coffee': {name:"Single-Origin Kenyan AA Coffee", price:550},
-    'lr-tea': {name:"Loose-Leaf Tea Selection", price:450},
-    'lr-wine-champagne': {name:'Champagne & Sparkling Selection', price:12000},
-    'lr-wine-white': {name:'White Wine Selection', price:6500},
-    'lr-wine-red': {name:'Red Wine Selection', price:8500},
+    'lr-kenyan-coffee': {name:"Single-Origin Kenyan AA Coffee", price:450},
+    'lr-tea': {name:"Loose-Leaf Tea Selection", price:400},
+    'lr-wine-champagne': {name:'Prestige Champagne Bottle', price:12000},
+    'lr-wine-white': {name:'Premium White Wine Bottle', price:6500},
+    'lr-wine-red': {name:'Premium Red Wine Bottle', price:8500},
     'lr-pool-adult': {name:"Swimming Pool – Adult", price:500},
     'lr-pool-child': {name:"Swimming Pool – Child", price:250},
   }
@@ -90,7 +90,7 @@ function createOrderForCustomer_(data) {
   enforceRateLimit_('order:' + customer.id, 8, 300);
   const phone = lrOrderPhone_(data.phone);
   const service = cleanText_(data.serviceType, 20) || 'dine-in';
-  if (['dine-in','takeaway','delivery'].indexOf(service) < 0) throw new Error('Choose a valid order type.');
+  if (['dine-in','takeaway','delivery','pool','dining-pool'].indexOf(service) < 0) throw new Error('Choose a valid order type.');
   if (service === 'delivery' && !cleanText_(data.deliveryAddress, 300)) throw new Error('A delivery address is required.');
   const incoming = Array.isArray(data.items) ? data.items : [];
   if (!incoming.length || incoming.length > 30) throw new Error('Your basket is empty or invalid.');
@@ -126,7 +126,7 @@ function createOrderForCustomer_(data) {
       ]);
     });
     ss.getSheetByName(LR_ORDER.SHEETS.EVENTS).appendRow([
-      newId_('ORD-EVT'), now, orderId, customer.id, 'ORDER_RECEIVED', 'Customer submitted a pre-arrival booking request. Payment method is preference only; no payment collected.'
+      newId_('ORD-EVT'), orderId, now, customer.id, 'ORDER_RECEIVED', 'Customer submitted a pre-arrival booking request. Payment method is preference only; no payment collected.'
     ]);
   } finally {
     lock.releaseLock();
