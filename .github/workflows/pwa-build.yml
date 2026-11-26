@@ -1,4 +1,4 @@
-name: PWA build check
+name: Build and publish Le Rustique PWA
 
 on:
   push:
@@ -6,24 +6,52 @@ on:
     paths:
       - "pwa-app/**"
       - ".github/workflows/pwa-build.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "pwa-app/**"
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  build:
+  build-and-publish:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: pwa-app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out development branch
+        uses: actions/checkout@v4
+        with:
+          ref: upgrade/react-pwa
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npm run build
+          cache: npm
+          cache-dependency-path: pwa-app/package-lock.json
+
+      - name: Install dependencies
+        working-directory: pwa-app
+        run: npm install
+
+      - name: Build PWA for its subpath
+        working-directory: pwa-app
+        run: npm run build
+
+      - name: Publish only the /pwa/ directory to main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git worktree add /tmp/le-rustique-pages origin/main
+          mkdir -p /tmp/le-rustique-pages/pwa
+          find /tmp/le-rustique-pages/pwa -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          cp -R "${GITHUB_WORKSPACE}/pwa-app/dist/." /tmp/le-rustique-pages/pwa/
+          git -C /tmp/le-rustique-pages config user.name "github-actions[bot]"
+          git -C /tmp/le-rustique-pages config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C /tmp/le-rustique-pages add pwa
+          if git -C /tmp/le-rustique-pages diff --cached --quiet; then
+            echo "Published files are already up to date."
+            exit 0
+          fi
+          git -C /tmp/le-rustique-pages commit -m "Publish Le Rustique PWA under /pwa"
+          git -C /tmp/le-rustique-pages push origin HEAD:main
