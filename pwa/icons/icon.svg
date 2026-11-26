@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#f7f5ed"/>
+  <rect x="22" y="22" width="468" height="468" rx="96" fill="none" stroke="#52634a" stroke-width="12"/>
+  <path d="M150 354V158h48v153h164v43H150z" fill="#52634a"/>
+  <path d="M224 354V158h46v196h-46z" fill="#b69a5a"/>
+  <path d="M310 205c0-26 18-44 45-44h8v40h-7c-9 0-14 5-14 14v139h-32V205z" fill="#52634a"/>
+  <text x="256" y="420" text-anchor="middle" font-family="Georgia,serif" font-size="26" letter-spacing="7" fill="#52634a">LE RUSTIQUE</text>
+</svg>
