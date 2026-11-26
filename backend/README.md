@@ -1,42 +1,31 @@
 # Le Rustique ordering engine
 
-This branch adds a customer ordering storefront at `/order/` and links it from the hospitality PWA.
+This branch adds a customer ordering storefront at `/order/` and connects it to the **existing dedicated Le Rustique Guest Chat API**.
 
 ## Customer experience
-- Menu categories, search, product cards and cart quantities
-- Burger and wood-fired pizza menu concepts, plus mains, sides and drinks
-- Dine-in, takeaway and delivery request fields
-- Customer contact details and order notes
-- Backend-ready checkout; prices are revalidated server-side
+- Responsive menu, search, categories, product cards and basket.
+- Burger and wood-fired pizza concepts, plus mains, sides and drinks.
+- Dine-in, takeaway and delivery request fields.
+- Checkout requires the existing registered customer session; no second customer registration is created.
+- Customer identity is read from the session and revalidated server-side.
 
-## Deploy the Apps Script backend
+## Connect to the existing Apps Script project
 
-1. Create a dedicated Google Spreadsheet for Le Rustique orders. Do not reuse St George Youth data.
-2. Open Extensions → Apps Script and paste `backend/Code.gs`.
-3. In Apps Script → Project Settings → Script Properties, add `SPREADSHEET_ID` with the new spreadsheet ID.
-4. Run `setupLeRustiqueSheets` once and approve the requested spreadsheet permissions.
-5. Deploy → New deployment → Web app. Execute as **Me**. Set access to **Anyone** if the public ordering page must submit orders. Copy the deployed `/exec` URL.
-6. Add that URL to `API_URL` near the top of the script in `order/index.html`, then commit the change.
+Follow `backend/ORDERING-INTEGRATION.md`. In summary:
+1. Add `backend/OrderingExtension.gs` to the Apps Script project containing the existing Guest Chat API source.
+2. Add the two `createOrder` and `getMyOrders` switch cases to its existing `doPost(e)`. Do not replace the existing dispatcher or any chat functions.
+3. Run `initializeLeRustiqueOrdering_()` once. It adds only `Orders`, `OrderItems` and `OrderEvents` to the existing spreadsheet.
+4. Deploy a new version of the existing Web App.
+5. Test existing registration, chat, media and AI functions before placing a test order.
 
-## Payment status
+The ordering page uses the same deployed API URL already configured in `pwa-app/src/lib/chat-api.ts`. It reads the existing `le-rustique-chat-session-v1` browser session and sends `customerId` and `sessionToken`. The server verifies them with the existing `customerFromSession_()` function.
 
-The current checkout captures a customer's preferred payment method but does **not** initiate or claim an M-Pesa payment. The Apps Script includes payment tables and a callback-processing scaffold only. Before enabling live M-Pesa:
-- configure Daraja sandbox credentials in Script Properties;
-- implement and test STK Push initiation using server-side credentials;
-- configure the public callback URL and match each callback to its CheckoutRequestID;
-- test success, cancellation, timeout, duplicate callbacks and reconciliation in sandbox;
-- only mark an order paid after a verified Daraja callback.
+## Payment and production status
 
-Never put Daraja consumer secrets, passkeys, access tokens, spreadsheet IDs or privileged admin credentials in browser JavaScript.
+This integration records authenticated order requests only. It does not initiate M-Pesa STK Push and must not mark orders paid. Daraja credentials, callback validation, reconciliation, kitchen staff authorization and production analytics are future stages. Never collect an M-Pesa PIN or card details in the browser.
 
-## Admin, operations and analytics roadmap
+Menu prices are server-side placeholders and must be confirmed by restaurant management before live sales. Also confirm recipes, allergens, modifiers, delivery zones and fees, operating hours, table numbering and order acceptance process.
 
-The spreadsheet stores Orders, OrderItems, Customers, Payments and AuditLog. Next production increments should add authenticated staff roles, kitchen workflow (RECEIVED → ACCEPTED → PREPARING → READY → COMPLETED), stock/availability controls, refunds/void audit trail, daily sales rollups, CSV/PDF exports and privacy/retention controls. Do not expose the spreadsheet or an admin dashboard directly to public clients.
+## Deployment
 
-## Important launch checks
-
-- Confirm every menu item, recipe, price, modifier and allergen with Le Rustique management.
-- Confirm delivery zones, fees, operating hours, table numbering and order acceptance process.
-- Replace demo food photography with licensed Le Rustique menu photography where available.
-- Test the Pages path under `/Best-Portfolio-for-restaurant/order/`.
-- Build and test the PWA before merging this branch.
+GitHub Pages serves the storefront after the PR is reviewed and merged into the configured Pages branch. The Apps Script extension must be installed and redeployed separately using the steps above.
