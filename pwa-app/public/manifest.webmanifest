@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Le Rustique | Bar, Restaurant & Accommodation",
+  "short_name": "Le Rustique",
+  "description": "Guest services and hospitality at Le Rustique, Nanyuki, Kenya.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ed",
+  "theme_color": "#f7f5ed",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
