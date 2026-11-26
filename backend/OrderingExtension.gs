@@ -174,3 +174,67 @@ function lrOrderPhone_(value) {
   if (!/^254[17][0-9]{8}$/.test(phone)) throw new Error('Enter a valid Kenyan mobile number.');
   return phone;
 }
+
+/**
+ * Manual end-to-end audit helper.
+ * After a real test request succeeds, run verifyLeRustiqueOrderRecords('LR-...') in
+ * the Apps Script editor. It reads the three existing ordering tabs and returns
+ * a compact integrity report without exposing customer contact details.
+ */
+function verifyLeRustiqueOrderRecords(orderId) {
+  const id = cleanText_(orderId, 80);
+  if (!/^LR-[A-Z0-9-]+$/.test(id)) throw new Error('Enter the exact LR order ID returned by the test booking.');
+  const ss = getSpreadsheet_();
+  const ordersSheet = ss.getSheetByName(LR_ORDER.SHEETS.ORDERS);
+  const itemsSheet = ss.getSheetByName(LR_ORDER.SHEETS.ITEMS);
+  const eventsSheet = ss.getSheetByName(LR_ORDER.SHEETS.EVENTS);
+  if (!ordersSheet || !itemsSheet || !eventsSheet) {
+    throw new Error('One or more ordering tabs are missing. Run initializeLeRustiqueOrdering() first.');
+  }
+  const orderRows = ordersSheet.getLastRow() < 2 ? [] :
+    ordersSheet.getRange(2, 1, ordersSheet.getLastRow() - 1, 18).getValues();
+  const itemRows = itemsSheet.getLastRow() < 2 ? [] :
+    itemsSheet.getRange(2, 1, itemsSheet.getLastRow() - 1, 6).getValues();
+  const eventRows = eventsSheet.getLastRow() < 2 ? [] :
+    eventsSheet.getRange(2, 1, eventsSheet.getLastRow() - 1, 6).getValues();
+  const matches = orderRows.filter(function(row) { return String(row[0]) === id; });
+  if (matches.length !== 1) {
+    return {success:false, orderId:id, checks:{orderRow:matches.length === 1},
+      message:'Expected exactly one Orders row; found ' + matches.length + '.'};
+  }
+  const order = matches[0];
+  const items = itemRows.filter(function(row) { return String(row[0]) === id; });
+  const events = eventRows.filter(function(row) { return String(row[1]) === id; });
+  const itemSum = items.reduce(function(sum, row) {
+    return sum + (Number(row[3]) || 0) * (Number(row[4]) || 0);
+  }, 0);
+  const lineSum = items.reduce(function(sum, row) { return sum + (Number(row[5]) || 0); }, 0);
+  const checks = {
+    orderRow:true,
+    itemRows:items.length > 0,
+    eventRow:events.length >= 1,
+    itemArithmetic:items.every(function(row) {
+      return Number(row[3]) > 0 &&
+        Number(row[5]) === Number(row[3]) * Number(row[4]);
+    }),
+    itemTotalsMatch:itemSum === Number(order[11]) && lineSum === Number(order[11]),
+    orderTotalMatches:Number(order[13]) === Number(order[11]),
+    bookingStatus:String(order[16]) === 'BOOKING_REQUESTED',
+    unpaid:String(order[15]) === 'NOT_STARTED'
+  };
+  const passed = Object.keys(checks).every(function(key) { return checks[key]; });
+  return {
+    success:passed,
+    orderId:id,
+    serviceType:String(order[6]),
+    itemCount:items.length,
+    eventCount:events.length,
+    subtotalKes:Number(order[11]),
+    totalKes:Number(order[13]),
+    paymentStatus:String(order[15]),
+    orderStatus:String(order[16]),
+    checks:checks,
+    message:passed ? 'PASS: Orders, OrderItems and OrderEvents are linked and totals reconcile.' :
+      'FAIL: One or more spreadsheet integrity checks did not pass.'
+  };
+}
