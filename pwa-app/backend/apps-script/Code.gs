@@ -445,13 +445,17 @@ function uploadMedia(data) {
 }
 
 function getMedia(data) {
-  customerFromSession_(data);
+  const customer = customerFromSession_(data);
   const mediaId = cleanText_(data.mediaId, 120);
   const sheet = getSheet_(LR.SHEETS.MEDIA);
   const row = findRowByValue_(sheet, 1, mediaId);
   if (!row) throw new Error('The requested media could not be found.');
 
   const values = sheet.getRange(row, 1, 1, 7).getValues()[0];
+  // A valid session is not sufficient: the media must belong to that customer.
+  if (String(values[2]) !== customer.id) {
+    throw new Error('The requested media could not be found.');
+  }
   const file = DriveApp.getFileById(String(values[3]));
   const blob = file.getBlob();
   const bytes = blob.getBytes();
