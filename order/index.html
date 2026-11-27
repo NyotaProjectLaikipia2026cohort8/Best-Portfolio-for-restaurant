@@ -146,7 +146,7 @@ async function checkPaymentAgain(session,order){
   if(['FAILED','CANCELLED','INITIATION_FAILED','NOT_STARTED'].includes(state)){
    status.className='status show error';status.style.background='';status.style.color='';
    status.textContent='PAYMENT NOT COMPLETED · Order '+order.id+'. '+(result.message||'Safaricom did not confirm payment. You may retry securely.');
-   btn.disabled=false;btn.textContent='Retry M-Pesa payment →';pendingOrder=order;sessionStorage.setItem(PENDING_ORDER_KEY,JSON.stringify(order));sessionStorage.setItem(PENDING_ORDER_KEY,JSON.stringify(order));return;
+   btn.disabled=false;btn.textContent='Retry M-Pesa payment →';pendingOrder=order;sessionStorage.setItem(PENDING_ORDER_KEY,JSON.stringify(order));return;
   }
   showPaymentPending(order.id,state==='REVIEW_REQUIRED'?'The request needs reconciliation by the restaurant before another attempt.':'Safaricom has not yet returned a verified final result.',session);
  }catch(error){
@@ -171,22 +171,21 @@ async function startPayment(session,order,turnstileToken){
  if(state==='COMPLETED'&&result.receiptNumber){
   status.style.background='#e8f0e5';status.style.color='#365a3b';status.className='status show ok';
   status.textContent='PAYMENT SUCCESSFUL · Order '+order.id+' · M-Pesa receipt '+result.receiptNumber+'. Your payment has been verified and recorded. Thank you.';
-  btn.textContent='Payment confirmed ✓';btn.disabled=true;pendingOrder=null;
+  btn.textContent='Payment confirmed ✓';btn.disabled=true;pendingOrder=null;sessionStorage.removeItem(PENDING_ORDER_KEY);
   return;
  }
  if(state==='FAILED'||state==='CANCELLED'||state==='INITIATION_FAILED'){
   status.className='status show error';status.style.background='';status.style.color='';
   status.textContent='PAYMENT NOT COMPLETED · Order '+order.id+'. '+(result.message||initiationError||'Safaricom did not confirm this payment. You may retry the payment request.');
-  btn.disabled=false;btn.textContent='Retry M-Pesa payment →';pendingOrder=order;
+  btn.disabled=false;btn.textContent='Retry M-Pesa payment →';pendingOrder=order;sessionStorage.setItem(PENDING_ORDER_KEY,JSON.stringify(order));
   return;
  }
  if(state==='NOT_STARTED'){
   status.className='status show error';status.style.background='';status.style.color='';
   status.textContent='PAYMENT NOT STARTED · Order '+order.id+'. '+(initiationError||'No payment request was recorded. You can retry securely.');
-  btn.disabled=false;btn.textContent='Retry M-Pesa payment →';pendingOrder=order;
+  btn.disabled=false;btn.textContent='Retry M-Pesa payment →';pendingOrder=order;sessionStorage.setItem(PENDING_ORDER_KEY,JSON.stringify(order));
   return;
  }
- showPaymentPending(order.id,state==='REVIEW_REQUIRED'?'The request needs reconciliation by the restaurant before another attempt.': 'Safaricom has not yet returned a verified final result.');
  pendingOrder=order;sessionStorage.setItem(PENDING_ORDER_KEY,JSON.stringify(order));showPaymentPending(order.id,state==='REVIEW_REQUIRED'?'The request needs reconciliation by the restaurant before another attempt.':'Safaricom has not yet returned a verified final result.',session);
 }
 async function submitOrder(e){
