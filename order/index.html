@@ -10,21 +10,21 @@
 </style></head><body>
 <div class="top"><span>LE RUSTIQUE · NANYUKI, KENYA</span><a href="tel:+254721609601">Need help? +254 7216 09601</a></div>
 <header class="nav"><a class="brand" href="../pwa/"><span class="monogram">LR</span><span><strong>LE RUSTIQUE</strong><small>BAR · RESTAURANT · ACCOMMODATION</small></span></a><button class="cart-pill" onclick="document.getElementById('basket').scrollIntoView({behavior:'smooth'})">Your selection · <span id="navCount">0</span></button></header>
-<section class="hero"><div><small>YOUR TABLE. YOUR TIME. YOUR EXPERIENCE.</small><h1>Arrive hungry.<br><em>We’ll be ready.</em></h1><p>Explore the kitchen, select your favourites and send a pre-arrival booking request. Our team will confirm availability, final pricing and payment instructions before your visit.</p></div></section>
+<section class="hero"><div><small>YOUR TABLE. YOUR TIME. YOUR EXPERIENCE.</small><h1>Arrive hungry.<br><em>We’ll be ready.</em></h1><p>Explore the menu, select your favourites and pay securely with an M-Pesa prompt sent to your phone.</p></div></section>
 <main class="wrap"><div class="section-head"><div><span class="eyebrow">THE LE RUSTIQUE MENU</span><h2>A little something exceptional.</h2><p>Browse the menu galleries at your own pace. Swipe or drag to explore each selection, then build a table-wide booking request.</p></div></div><div class="filters" id="filters"></div><div id="galleries"></div>
 <section class="menu-section" id="poolSection"><h3>Poolside day pass</h3><p>Enjoy a refreshing day by the pool. Select adult and child passes for your visit.</p><div class="swiper" id="poolSwiper"><div class="swiper-wrapper" id="poolSlides"></div></div><p class="price-note">Adults KES 500 · Children 15 months–18 years KES 250 · Under 15 months complimentary.</p></section>
-<div class="layout"><div><span class="eyebrow">PLAN AHEAD</span><h2 style="font:32px Georgia">Your visit, thoughtfully prepared.</h2><p style="font-size:12px;line-height:1.8;color:var(--muted)">Send your selection before travelling to Nanyuki. This is a booking request, not a confirmed table or paid order. The restaurant will contact you to confirm availability and any final details.</p></div><aside class="cart" id="basket"><h3>Your selection</h3><div class="cart-sub">Food, drinks and pool passes</div><div id="cartItems" class="cart-empty">Your selection is waiting.</div><div class="totals"><div class="total-row"><span>Estimated subtotal</span><strong id="subtotal">KES 0</strong></div><div class="total-row grand"><span>Estimated total</span><strong id="grand">KES 0</strong></div></div><button class="primary" id="checkout" style="width:100%" disabled onclick="openCheckout()">Continue to booking →</button><p class="note">Prices shown are proposed market-based estimates pending management approval. No payment is collected by this page. Never share your M-Pesa PIN or card security code.</p></aside></div></main>
+<div class="layout"><div><span class="eyebrow">PLAN AHEAD</span><h2 style="font:32px Georgia">Your visit, thoughtfully prepared.</h2><p style="font-size:12px;line-height:1.8;color:var(--muted)">Submit your selection and confirm payment securely. Your order is only marked paid after Safaricom's verified payment callback is received.</p></div><aside class="cart" id="basket"><h3>Your selection</h3><div class="cart-sub">Food, drinks and pool passes</div><div id="cartItems" class="cart-empty">Your selection is waiting.</div><div class="totals"><div class="total-row"><span>Estimated subtotal</span><strong id="subtotal">KES 0</strong></div><div class="total-row grand"><span>Estimated total</span><strong id="grand">KES 0</strong></div></div><button class="primary" id="checkout" style="width:100%" disabled onclick="openCheckout()">Continue to secure checkout →</button><p class="note">The total is calculated by the restaurant server. Payment confirmation depends on Safaricom's verified callback. Never enter your PIN on this website.</p></aside></div></main>
 <footer class="footer">LE RUSTIQUE · NANYUKI, KENYA · <a href="../pwa/">Discover the property</a></footer>
-<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeCheckout()"><section class="modal"><div class="modal-head"><h2>Request your booking</h2><button class="close" onclick="closeCheckout()">×</button></div><form id="orderForm" onsubmit="submitOrder(event)"><div class="form-grid">
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeCheckout()"><section class="modal"><div class="modal-head"><h2>Review & pay</h2><button class="close" onclick="closeCheckout()">×</button></div><form id="orderForm" onsubmit="submitOrder(event)"><div class="form-grid">
 <div class="field"><label>Full name</label><input id="name" readonly required></div><div class="field"><label>Contact number</label><input id="phone" inputmode="tel" placeholder="07XX XXX XXX" required></div>
 <div class="field"><label>Visit date</label><input id="visitDate" type="date" required></div><div class="field"><label>Arrival time</label><input id="visitTime" type="time" required></div>
 <div class="field"><label>Number of adults</label><input id="adults" type="number" min="1" max="50" value="2" required></div><div class="field"><label>Children (15 months–18 years)</label><input id="children" type="number" min="0" max="50" value="0"></div>
 <div class="field"><label>Booking type</label><select id="service"><option value="dine-in">Restaurant dining</option><option value="pool">Pool visit</option><option value="dining-pool">Dining + pool</option><option value="takeaway">Takeaway collection</option></select></div><div class="field"><label>Table / occasion (optional)</label><input id="table" placeholder="Birthday, anniversary, table preference…"></div>
 <div class="field full"><label>Are you staying in a Le Rustique room?</label><select id="roomGuest"><option value="no">No, visiting as a non-resident</option><option value="yes">Yes — I have a room reservation (staff will verify)</option></select><small class="note">Breakfast is complimentary for registered in-house room guests. Staff will verify your stay; the room booking page will be connected in a later stage.</small></div>
 <div class="field full"><label>Dietary requirements / allergies / special requests</label><textarea id="notes" placeholder="Please tell us how we can prepare for your visit…"></textarea></div>
-<div class="field full"><label>Preferred payment method (choose one)</label><div class="payments">
-<label><input type="radio" name="payment" value="mpesa" checked> M-Pesa</label><label><input type="radio" name="payment" value="samsung-pay"> Samsung Pay</label><label><input type="radio" name="payment" value="visa"> Visa</label><label><input type="radio" name="payment" value="debit-credit-card"> Debit / credit card</label><label><input type="radio" name="payment" value="binance"> Binance</label><label><input type="radio" name="payment" value="pay-at-restaurant"> Pay at restaurant</label></div><small class="note">This records your preference only. Payment links, card processing and Binance checkout are not active yet. The restaurant will confirm a secure payment route.</small></div>
-</div><div class="status" id="status"></div><button class="submit" id="submitBtn">Send pre-arrival booking request →</button></form></section></div>
+<div class="field full"><label>Secure payment</label><div class="payments"><label><input type="radio" name="payment" value="mpesa" checked> <strong>M-Pesa STK Push</strong></label></div><small class="note">After you continue, Safaricom will send a payment prompt to the mobile number above. Enter your M-Pesa PIN only on your phone. Le Rustique never asks for your PIN.</small></div>
+<div class="field full"><div id="turnstileMount" aria-live="polite"></div><small class="note">Protected by Cloudflare Turnstile verification.</small></div>
+</div><div class="status" id="status"></div><button class="submit" id="submitBtn">Place order & pay with M-Pesa →</button></form></section></div>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script><script>
 const WORKER_API_URL='https://best-portfolio-for-restaurant.samterrencekabatha.workers.dev',SESSION_KEY='le-rustique-chat-session-v1';
 function currentSession(){try{const s=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');return s&&s.customerId&&s.sessionToken&&s.name?s:null}catch(_){return null}}
@@ -66,6 +66,143 @@ function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id]
 function renderCart(){const entries=Object.entries(cart),count=entries.reduce((s,[,q])=>s+q,0),sub=entries.reduce((s,[id,q])=>s+all.find(p=>p[0]===id)[3]*q,0);document.getElementById('navCount').textContent=count;document.getElementById('subtotal').textContent=money(sub);document.getElementById('grand').textContent=money(sub);document.getElementById('checkout').disabled=!count;document.getElementById('cartItems').className=entries.length?'':'cart-empty';document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,q])=>{const p=all.find(x=>x[0]===id);return '<div class="cart-item"><div><strong>'+p[1]+'</strong><small>'+money(p[3])+' each · '+money(p[3]*q)+'</small></div><div class="qty"><button onclick="changeQty(\''+id+'\',-1)">−</button><span>'+q+'</span><button onclick="changeQty(\''+id+'\',1)">＋</button></div></div>'}).join(''):'Your selection is waiting.'}
 function openCheckout(){const s=currentSession(),status=document.getElementById('status');document.getElementById('modal').classList.add('open');if(!s){status.className='status show error';status.innerHTML='Please register in the Le Rustique guest experience before sending a booking request. <a href="../pwa/#guest-chat">Register here →</a>';document.getElementById('submitBtn').disabled=true;return}document.getElementById('submitBtn').disabled=false;document.getElementById('name').value=s.name;const today=new Date();document.getElementById('visitDate').min=today.toISOString().slice(0,10)}
 function closeCheckout(){document.getElementById('modal').classList.remove('open')}
-async function submitOrder(e){e.preventDefault();const s=currentSession(),status=document.getElementById('status'),btn=document.getElementById('submitBtn');if(!s)return;const payment=new FormData(e.target).get('payment'),date=document.getElementById('visitDate').value,time=document.getElementById('visitTime').value,adults=+document.getElementById('adults').value,children=+document.getElementById('children').value,normalizedPhone=normalizeKenyanPhone(document.getElementById('phone').value);if(!normalizedPhone){status.className='status show error';status.textContent='Enter a valid Kenyan mobile number, for example 0712 345 678 or 254712345678.';document.getElementById('phone').focus();return;}const service=document.getElementById('service').value;const selected={...cart};delete selected['lr-pool-adult'];delete selected['lr-pool-child'];if(service==='pool'||service==='dining-pool'){if(adults>0)selected['lr-pool-adult']=adults;if(children>0)selected['lr-pool-child']=children;}const items=Object.entries(selected).map(([id,quantity])=>({id,quantity}));if(!items.length){status.className='status show error';status.textContent='Please select at least one menu item or pool pass.';return;}if(!date||!time||date<new Date().toISOString().slice(0,10)){status.className='status show error';status.textContent='Choose a valid future visit date and arrival time.';return}const notes='PRE-ARRIVAL BOOKING REQUEST. Booking type: '+service+'. Visit date: '+date+'. Arrival: '+time+'. Adults: '+adults+'. Children (15 months–18 years): '+children+'. Room guest claim: '+document.getElementById('roomGuest').value+'. Staff to verify room booking. '+document.getElementById('notes').value;const payload={action:'createOrder',customerId:s.customerId,sessionToken:s.sessionToken,phone:normalizedPhone,serviceType:document.getElementById('service').value,tableNumber:document.getElementById('table').value,preferredTime:date+'T'+time,deliveryAddress:'',notes,paymentMethod:payment,items};btn.disabled=true;btn.textContent='Sending booking request…';try{const res=await fetch(WORKER_API_URL+'/api/v1/app',{method:'POST',mode:'cors',redirect:'follow',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let out;try{out=await res.json()}catch(_){throw new Error('The booking server returned an unreadable response (HTTP '+res.status+'). Check the Apps Script deployment and execution log.')}if(!res.ok||!out||!out.success)throw new Error((out&&out.message)||('The booking server rejected the request (HTTP '+res.status+'). Check the Apps Script execution log for the underlying error.'));status.className='status show ok';status.textContent='Booking request received · '+out.order.id+'. Estimated total '+money(out.order.totalKes)+'. Preferred payment: '+payment+'. The restaurant will confirm availability, final prices and secure payment instructions. This is not yet a confirmed booking or payment.';cart={};renderCart();btn.textContent='Request sent';}catch(err){status.className='status show error';status.textContent=err.message;btn.disabled=false;btn.textContent='Try again →'}}
+let pendingOrder=null;
+let turnstileWidgetId=null,turnstileResolver=null,turnstileScriptPromise=null;
+function loadTurnstile(){
+ if(window.turnstile)return Promise.resolve();
+ if(turnstileScriptPromise)return turnstileScriptPromise;
+ turnstileScriptPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async=true;script.defer=true;
+  script.onload=()=>resolve();
+  script.onerror=()=>{turnstileScriptPromise=null;reject(new Error('Could not load secure checkout verification. Please refresh and try again.'));};
+  document.head.appendChild(script);
+ });
+ return turnstileScriptPromise;
+}
+async function getCheckoutTurnstileToken(){
+ await loadTurnstile();
+ const mount=document.getElementById('turnstileMount');
+ if(!mount)throw new Error('Checkout verification is unavailable. Please reopen checkout.');
+ return new Promise((resolve,reject)=>{
+  turnstileResolver=(token)=>{turnstileResolver=null;if(token)resolve(token);else reject(new Error('Security verification did not complete. Please try again.'));};
+  const options={
+   sitekey:'0x4AAAAAAGUHLzhNbd7WYWWG',
+   size:'invisible',
+   action:'mpesa_checkout',
+   callback:(token)=>turnstileResolver&&turnstileResolver(token),
+   'error-callback':()=>turnstileResolver&&turnstileResolver(''),
+   'expired-callback':()=>turnstileResolver&&turnstileResolver('')
+  };
+  if(turnstileWidgetId===null)turnstileWidgetId=window.turnstile.render(mount,options);
+  else window.turnstile.reset(turnstileWidgetId);
+  const timeout=window.setTimeout(()=>{if(turnstileResolver){turnstileResolver=null;reject(new Error('Security verification timed out. Please try again.'));}},45000);
+  const prior=turnstileResolver;
+  turnstileResolver=(token)=>{window.clearTimeout(timeout);turnstileResolver=null;if(token)resolve(token);else reject(new Error('Security verification failed. Please try again.'));};
+  window.turnstile.execute(turnstileWidgetId);
+ });
+}
+async function workerPost(route,payload){
+ const response=await fetch(WORKER_API_URL+route,{method:'POST',mode:'cors',redirect:'follow',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ let out;try{out=await response.json()}catch(_){throw new Error('The secure payment service returned an unreadable response (HTTP '+response.status+').');}
+ if(!response.ok||!out||out.success!==true)throw new Error((out&&out.message)||('The secure payment service rejected the request (HTTP '+response.status+').'));
+ return out;
+}
+const wait=(ms)=>new Promise(resolve=>window.setTimeout(resolve,ms));
+async function pollPaymentStatus(session,orderId){
+ let last={status:'PENDING'};
+ for(let attempt=0;attempt<12;attempt++){
+  try{
+   const result=await workerPost('/api/v1/stkpushquery',{customerId:session.customerId,sessionToken:session.sessionToken,orderId});
+   last=result;
+   const state=String(result.status||'').toUpperCase();
+   if(state==='COMPLETED'&&result.receiptNumber)return result;
+   if(['FAILED','CANCELLED','INITIATION_FAILED','REVIEW_REQUIRED','NOT_STARTED'].includes(state))return result;
+  }catch(error){last={status:'PENDING',message:error instanceof Error?error.message:'Payment status is still being checked.'};}
+  if(attempt<11)await wait(7000);
+ }
+ return last;
+}
+function showPaymentPending(orderId,message){
+ const status=document.getElementById('status');
+ status.className='status show';
+ status.style.background='#f4efdf';status.style.color='#66552e';
+ status.textContent='PAYMENT PENDING VERIFICATION · Order '+orderId+'. '+message+' Do not submit another payment. You may safely close this page; the restaurant will reconcile the payment.';
+}
+async function startPayment(session,order,turnstileToken){
+ const status=document.getElementById('status'),btn=document.getElementById('submitBtn');
+ status.className='status show';status.style.background='#f4efdf';status.style.color='#66552e';
+ status.textContent='Creating your secure M-Pesa payment request…';
+ let initiationError='';
+ try{
+  const pushed=await workerPost('/api/v1/stkpush',{customerId:session.customerId,sessionToken:session.sessionToken,orderId:order.id,phone:order.phone,turnstileToken});
+  status.textContent='STK PROMPT SENT · Check your phone for the Safaricom M-Pesa prompt. Enter your PIN on your phone only. Waiting for verified confirmation…';
+  if(pushed.transaction&&pushed.transaction.status==='PENDING')order.transactionId=pushed.transaction.id;
+ }catch(error){
+  initiationError=error instanceof Error?error.message:'The payment request response was interrupted.';
+  status.textContent='Checking whether Safaricom received the request…';
+ }
+ const result=await pollPaymentStatus(session,order.id);
+ const state=String(result.status||'').toUpperCase();
+ if(state==='COMPLETED'&&result.receiptNumber){
+  status.style.background='#e8f0e5';status.style.color='#365a3b';status.className='status show ok';
+  status.textContent='PAYMENT SUCCESSFUL · Order '+order.id+' · M-Pesa receipt '+result.receiptNumber+'. Your payment has been verified and recorded. Thank you.';
+  btn.textContent='Payment confirmed ✓';btn.disabled=true;pendingOrder=null;
+  return;
+ }
+ if(state==='FAILED'||state==='CANCELLED'||state==='INITIATION_FAILED'){
+  status.className='status show error';status.style.background='';status.style.color='';
+  status.textContent='PAYMENT NOT COMPLETED · Order '+order.id+'. '+(result.message||initiationError||'Safaricom did not confirm this payment. You may retry the payment request.');
+  btn.disabled=false;btn.textContent='Retry M-Pesa payment →';pendingOrder=order;
+  return;
+ }
+ if(state==='NOT_STARTED'){
+  status.className='status show error';status.style.background='';status.style.color='';
+  status.textContent='PAYMENT NOT STARTED · Order '+order.id+'. '+(initiationError||'No payment request was recorded. You can retry securely.');
+  btn.disabled=false;btn.textContent='Retry M-Pesa payment →';pendingOrder=order;
+  return;
+ }
+ showPaymentPending(order.id,state==='REVIEW_REQUIRED'?'The request needs reconciliation by the restaurant before another attempt.': 'Safaricom has not yet returned a verified final result.');
+ btn.disabled=true;btn.textContent='Payment status pending…';pendingOrder=order;
+}
+async function submitOrder(e){
+ e.preventDefault();
+ const s=currentSession(),status=document.getElementById('status'),btn=document.getElementById('submitBtn');
+ if(!s)return;
+ btn.disabled=true;status.className='status show';status.style.background='';status.style.color='';
+ try{
+  const turnstileToken=await getCheckoutTurnstileToken();
+  if(pendingOrder){
+   btn.textContent='Requesting M-Pesa prompt…';
+   await startPayment(s,pendingOrder,turnstileToken);
+   return;
+  }
+  const date=document.getElementById('visitDate').value,time=document.getElementById('visitTime').value;
+  const adults=+document.getElementById('adults').value,children=+document.getElementById('children').value;
+  const normalizedPhone=normalizeKenyanPhone(document.getElementById('phone').value);
+  if(!normalizedPhone)throw new Error('Enter a valid Kenyan mobile number, for example 0712 345 678 or 254712345678.');
+  const service=document.getElementById('service').value;
+  const selected={...cart};delete selected['lr-pool-adult'];delete selected['lr-pool-child'];
+  if(service==='pool'||service==='dining-pool'){if(adults>0)selected['lr-pool-adult']=adults;if(children>0)selected['lr-pool-child']=children;}
+  const items=Object.entries(selected).map(([id,quantity])=>({id,quantity}));
+  if(!items.length)throw new Error('Please select at least one menu item or pool pass.');
+  if(!date||!time||date<new Date().toISOString().slice(0,10))throw new Error('Choose a valid future visit date and arrival time.');
+  const notes='PRE-ARRIVAL ORDER. Booking type: '+service+'. Visit date: '+date+'. Arrival: '+time+'. Adults: '+adults+'. Children (15 months–18 years): '+children+'. Room guest claim: '+document.getElementById('roomGuest').value+'. Staff to verify room booking. '+document.getElementById('notes').value;
+  const payload={action:'createOrder',customerId:s.customerId,sessionToken:s.sessionToken,phone:normalizedPhone,serviceType:service,tableNumber:document.getElementById('table').value,preferredTime:date+'T'+time,deliveryAddress:'',notes,paymentMethod:'mpesa',items};
+  btn.textContent='Creating your order…';
+  const created=await workerPost('/api/v1/app',payload);
+  if(!created.order||!created.order.id||!Number.isFinite(Number(created.order.totalKes)))throw new Error('The order was created but the server did not return a valid order reference. Contact the restaurant before trying again.');
+  pendingOrder={id:created.order.id,phone:normalizedPhone,totalKes:Number(created.order.totalKes)};
+  cart={};renderCart();
+  status.textContent='Order '+pendingOrder.id+' created · '+money(pendingOrder.totalKes)+'. Preparing your M-Pesa prompt…';
+  btn.textContent='Sending M-Pesa prompt…';
+  await startPayment(s,pendingOrder,turnstileToken);
+ }catch(error){
+  status.className='status show error';status.style.background='';status.style.color='';
+  status.textContent=error instanceof Error?error.message:'Checkout could not be completed. Please try again.';
+  btn.disabled=false;btn.textContent=pendingOrder?'Retry M-Pesa payment →':'Try checkout again →';
+ }
+}
 filters();showGroups();renderCart();
 </script></body></html>
