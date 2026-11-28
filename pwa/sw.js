@@ -1,4 +1,4 @@
-const CACHE_NAME = 'le-rustique-pwa-shell-v5';
+const CACHE_NAME = 'le-rustique-pwa-shell-v6';
 const APP_SHELL = ['./', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -37,8 +37,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for same-origin assets so updated JS/CSS bundles are not
-  // trapped behind an old cache after a GitHub Pages deployment.
+  // Network-first for same-origin assets so a deployment cannot remain
+  // hidden behind an old cached JavaScript bundle.
   event.respondWith(
     fetch(request).then((response) => {
       if (response.ok) {
