@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>Repair Le Rustique App</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f7f5ed;color:#26352d;font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{width:min(100%,520px);padding:32px;background:#fff;border:1px solid #e5e8df;border-radius:22px;box-shadow:0 18px 55px #26352d12}
+    .mark{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#e9f0e5;color:#42613e;font-size:25px}
+    h1{font-size:25px;line-height:1.2;margin:20px 0 10px}p{color:#5d685f}
+    button{width:100%;border:0;border-radius:12px;padding:15px 18px;background:#36583d;color:white;font-weight:700;font-size:16px;cursor:pointer;margin-top:12px}
+    button:disabled{opacity:.65;cursor:wait}.note{font-size:13px;margin-top:18px;color:#788078}
+    #status{min-height:28px;margin-top:14px;font-size:14px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">↻</div>
+    <h1>Refresh Le Rustique</h1>
+    <p>This safely removes the outdated Le Rustique offline cache from this browser and opens the current app in a fresh tab. Your account data, orders and payment records are not touched.</p>
+    <button id="repair" type="button">Repair app and open latest version</button>
+    <div id="status" role="status" aria-live="polite"></div>
+    <p class="note">Only the Le Rustique app cache and its service-worker registration are cleared. Other websites and apps are left alone.</p>
+  </main>
+  <script>
+    const button = document.getElementById('repair');
+    const status = document.getElementById('status');
+    const appUrl = new URL('./?fresh=20261128', location.href).href;
+    const appScope = new URL('./', location.href).href;
+
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = 'Preparing a fresh app tab…';
+      const freshTab = window.open('about:blank', '_blank');
+      try {
+        if ('serviceWorker' in navigator) {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          for (const registration of registrations) {
+            if (registration.scope === appScope) {
+              await registration.unregister();
+            }
+          }
+        }
+        if ('caches' in window) {
+          const names = await caches.keys();
+          await Promise.all(names.filter(name => name.startsWith('le-rustique-')).map(name => caches.delete(name)));
+        }
+        if (freshTab && !freshTab.closed) {
+          freshTab.location.replace(appUrl);
+          status.textContent = 'Done. The latest Le Rustique app is opening in the new tab.';
+        } else {
+          status.textContent = 'Cache cleared. Pop-ups were blocked; please allow this site to open a tab and click the button again.';
+          button.disabled = false;
+        }
+      } catch (error) {
+        if (freshTab && !freshTab.closed) freshTab.close();
+        status.textContent = 'The repair could not finish. Please allow site storage and try again.';
+        console.error('Le Rustique cache repair failed:', error);
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
