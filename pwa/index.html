@@ -23,7 +23,6 @@
                 updateViaCache: "none"
               }
             );
-            await registration.update();
             if (navigator.serviceWorker.controller) {
               let reloading = false;
               navigator.serviceWorker.addEventListener("controllerchange", () => {
@@ -32,6 +31,7 @@
                 window.location.reload();
               }, { once: true });
             }
+            await registration.update();
           } catch (error) {
             console.error("Le Rustique service worker update failed:", error);
           }
