@@ -1,4 +1,4 @@
-export const API_URL = 'https://script.google.com/macros/s/AKfycbxHx8NMpCt4SnWDPwUGqagq5PnIOBE_GNW-0IGQy7f0tnfaQgnN2vHhpU7PmifecvRd/exec';
+export const API_URL = 'https://best-portfolio-for-restaurant.samterrencekabatha.workers.dev/api/v1/app';
 export const TURNSTILE_SITE_KEY = '0x4AAAAAAGUHLzhNbd7WYWWG';
 const ROOM_ID = 'general';
 
@@ -27,20 +27,20 @@ export function clearSession() { localStorage.removeItem(SESSION_KEY); }
 async function post<T>(payload: Record<string, unknown>): Promise<ApiResult<T>> {
   let response: Response;
   try {
-    // text/plain keeps this a CORS-simple request; Apps Script parses the JSON body.
+    // Send JSON to the Cloudflare gateway. It signs the request before forwarding it to Apps Script.
     response = await fetch(API_URL, {
       method: 'POST', mode: 'cors', redirect: 'follow', cache: 'no-store',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
   } catch {
-    throw new Error('Could not reach the guest chat service. Check the Web App deployment and browser connection.');
+    throw new Error('Could not reach the guest chat gateway. Check the Cloudflare Worker and browser connection.');
   }
   if (!response.ok) throw new Error(`Guest chat service returned HTTP ${response.status}.`);
   const raw = await response.text();
   let data: ApiResult<T>;
   try { data = JSON.parse(raw) as ApiResult<T>; }
-  catch { throw new Error('The Apps Script endpoint did not return readable JSON. Check its Web App deployment and browser CORS behaviour.'); }
+  catch { throw new Error('The guest chat gateway did not return readable JSON. Check the Cloudflare Worker response.'); }
   if (!data.success) throw new Error(data.message || 'The request was not accepted.');
   return data;
 }
