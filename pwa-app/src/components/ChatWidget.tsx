@@ -10,7 +10,7 @@ declare global {
   interface Window {
     turnstile?: {
       render: (container: HTMLElement, options: Record<string, unknown>) => string;
-      execute?: (widgetId: string, options?: { action?: string }) => void;
+      execute: (widgetId: string, options?: { action?: string }) => void;
       getResponse: (widgetId: string) => string;
       reset: (widgetId: string) => void;
       remove: (widgetId: string) => void;
@@ -33,6 +33,7 @@ export default function ChatWidget() {
   const captchaRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
   const tokenResolver = useRef<((token: string) => void) | null>(null);
+  const captchaInFlight = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -54,7 +55,8 @@ export default function ChatWidget() {
     if (!captchaReady || !captchaRef.current || !window.turnstile || widgetId.current) return;
     widgetId.current = window.turnstile.render(captchaRef.current, {
       sitekey: TURNSTILE_SITE_KEY,
-      size: 'invisible',
+      size: 'normal',
+      appearance: 'execute',
       callback: (token: string) => { tokenResolver.current?.(token); tokenResolver.current = null; },
       'error-callback': () => { tokenResolver.current?.(''); tokenResolver.current = null; setError('Anti-spam verification failed. Please try again.'); },
       'expired-callback': () => { tokenResolver.current?.(''); tokenResolver.current = null; },
@@ -66,21 +68,41 @@ export default function ChatWidget() {
   }, [captchaReady]);
 
   const getCaptchaToken = useCallback(async (): Promise<string> => {
-    if (!widgetId.current || !window.turnstile) throw new Error('Anti-spam verification is still loading. Please try again.');
+    if (!widgetId.current || !window.turnstile) {
+      throw new Error('Anti-spam verification is still loading. Please try again.');
+    }
+    if (captchaInFlight.current) {
+      throw new Error('Please wait for the current anti-spam check to finish.');
+    }
+
     const id = widgetId.current;
-    window.turnstile.reset(id);
-    return new Promise((resolve, reject) => {
-      const timeout = window.setTimeout(() => {
-        tokenResolver.current = null;
-        reject(new Error('Anti-spam verification timed out. Please try again.'));
-      }, 45000);
-      tokenResolver.current = token => {
-        window.clearTimeout(timeout);
-        if (!token) reject(new Error('Anti-spam verification failed. Please try again.'));
-        else resolve(token);
-      };
-      window.turnstile?.execute?.(id, { action: 'guest_chat' });
-    });
+    captchaInFlight.current = true;
+    try {
+      return await new Promise<string>((resolve, reject) => {
+        const timeout = window.setTimeout(() => {
+          tokenResolver.current = null;
+          reject(new Error('Anti-spam verification timed out. Please try again.'));
+        }, 45000);
+
+        tokenResolver.current = token => {
+          window.clearTimeout(timeout);
+          if (!token) reject(new Error('Anti-spam verification failed. Please try again.'));
+          else resolve(token);
+        };
+
+        try {
+          window.turnstile!.reset(id);
+          window.turnstile!.execute(id, { action: 'guest_chat' });
+        } catch (error) {
+          window.clearTimeout(timeout);
+          tokenResolver.current = null;
+          reject(error instanceof Error ? error : new Error('Anti-spam verification could not start.'));
+        }
+      });
+    } finally {
+      tokenResolver.current = null;
+      captchaInFlight.current = false;
+    }
   }, []);
 
   const refresh = useCallback(async () => {
