@@ -57,6 +57,7 @@ export default function ChatWidget() {
       sitekey: TURNSTILE_SITE_KEY,
       size: 'normal',
       appearance: 'execute',
+      execution: 'execute',
       callback: (token: string) => { tokenResolver.current?.(token); tokenResolver.current = null; },
       'error-callback': () => { tokenResolver.current?.(''); tokenResolver.current = null; setError('Anti-spam verification failed. Please try again.'); },
       'expired-callback': () => { tokenResolver.current?.(''); tokenResolver.current = null; },
