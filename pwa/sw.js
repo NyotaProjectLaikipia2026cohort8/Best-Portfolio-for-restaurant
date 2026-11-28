@@ -1,4 +1,4 @@
-const CACHE_NAME = 'le-rustique-pwa-shell-v4';
+const CACHE_NAME = 'le-rustique-pwa-shell-v5';
 const APP_SHELL = ['./', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
