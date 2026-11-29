@@ -15,7 +15,7 @@ This extends the **existing Le Rustique Guest Chat Apps Script project**. It reu
 
 1. Open the existing Le Rustique Guest Chat Apps Script project.
 2. Add or replace `OrderingExtension.gs` with the version in this repository.
-3. Add `Payments.gs` as a separate Apps Script file. Do not paste a second `doPost()`.
+3. Update the existing payment module with `Payments.gs`. If your current `Code.gs` already contains `LR_PAYMENT`, `initiateStkPush`, `queryStkPushStatus` or callback functions, replace that existing payment block with this file's contents; do **not** add a duplicate module. If no payment module exists, add it as a new `Payments.gs` file. Do not paste a second `doPost()`.
 4. In the existing `dispatchLeRustiqueAppAction_(data)`, ensure these cases exist:
    ```javascript
    case 'createOrder': return createOrderForCustomer_(data);
