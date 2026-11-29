@@ -1,56 +1,71 @@
-# Le Rustique ordering integration — existing Apps Script backend
+# Le Rustique ordering + Buy Goods STK Push integration
 
-This integration is designed for the **existing Le Rustique Guest Chat API project** containing the supplied `Code.gs`. It deliberately reuses its existing `Customers` sheet, `customerFromSession_()`, `getSpreadsheet_()`, `enforceRateLimit_()`, `cleanText_()`, `cellSafe_()` and `newId_()` helpers.
+This extends the **existing Le Rustique Guest Chat Apps Script project**. It reuses the existing customer session, spreadsheet, registration portal, messages, media storage, Turnstile secret and Cloudflare HMAC gateway. Do not create a second customer database or replace the existing `doPost()`.
 
-## Important: do not deploy the old standalone ordering backend
+## Customer journey
 
-The previous prototype in `backend/Code.gs` belongs to a separate spreadsheet-based design. Do not copy it over the dedicated Guest Chat API project. The new `backend/OrderingExtension.gs` is the integration intended for the existing project.
+1. A guest registers in the existing PWA and receives the existing browser session.
+2. The ordering page reads that session and sends the basket to the Cloudflare Worker.
+3. Apps Script validates the session and recalculates each line from the server-side menu. It writes one order to `Orders`, its lines to `OrderItems`, and an audit event to `OrderEvents`.
+4. The customer sees the server-calculated total. For M-Pesa, the page sends the saved order ID to the Worker STK route. Apps Script derives the amount from the saved order; the browser cannot choose the STK amount.
+5. Safaricom sends its callback to the protected Worker callback URL. The Worker signs the callback envelope before Apps Script processes it.
+6. The `Transactions` ledger records the STK attempt, callback, receipt and final status. The order is marked `PAID` only after the correlated successful callback passes order, amount, phone and receipt checks.
 
-## Install into the existing Apps Script project
+## Apps Script installation
 
-1. Open the Apps Script project that currently serves the Guest Chat API URL.
-2. Add a new script file named `OrderingExtension.gs` and paste the contents of this repository's `backend/OrderingExtension.gs`.
-3. In the existing `doPost(e)` switch, add these cases **before** `default`:
+1. Open the existing Le Rustique Guest Chat Apps Script project.
+2. Add or replace `OrderingExtension.gs` with the version in this repository.
+3. Add `Payments.gs` as a separate Apps Script file. Do not paste a second `doPost()`.
+4. In the existing `dispatchLeRustiqueAppAction_(data)`, ensure these cases exist:
+   ```javascript
+   case 'createOrder': return createOrderForCustomer_(data);
+   case 'getMyOrders': return getMyOrders_(data);
+   ```
+5. In the existing signed-envelope `doPost(e)`, ensure these routes exist after gateway signature verification:
+   - `/api/v1/app` → `dispatchLeRustiqueAppAction_(payload)`
+   - `/api/v1/stkpush` → `initiateStkPush(payload)`
+   - `/api/v1/stkpushquery` → `queryStkPushStatus(payload)`
+   - `/api/webhooks/mpesa` → `processMpesaCallbackFromGateway_(payload)`
+6. Run `initializeLeRustiqueOrdering()` once and `initializeLeRustiquePayments()` once. They add only the order tabs and `Transactions` ledger to the existing spreadsheet. Existing unexpected headers are not overwritten.
+7. Save and deploy a **new version** of the existing Apps Script Web App. Keep execution as the owner and access as Anyone; the Worker HMAC envelope protects POST routes.
 
-```javascript
-case 'createOrder':
-  return jsonOutput(createOrderForCustomer_(data));
-case 'getMyOrders':
-  return jsonOutput(getMyOrders_(data));
+## Apps Script Script Properties
+
+Keep existing properties and secrets. Add or verify:
+
+| Property | Value |
+|---|---|
+| `MPESA_ENV` | `sandbox` while testing; production only after merchant approval and successful sandbox test |
+| `MPESA_CONSUMER_KEY` | Daraja app consumer key |
+| `MPESA_CONSUMER_SECRET` | Daraja app consumer secret |
+| `MPESA_STORE_NUMBER` | Head Office / Store Number used as `BusinessShortCode` |
+| `MPESA_TILL_NUMBER` | Actual Buy Goods Till used as `PartyB` |
+| `MPESA_PASSKEY` | Daraja STK passkey for the configured Store Number |
+| `MPESA_CALLBACK_URL` | Worker callback URL including the token below |
+
+For backward compatibility, `MPESA_SHORTCODE` is accepted as a fallback for `MPESA_STORE_NUMBER`, but set the new property explicitly. The request uses `CustomerBuyGoodsOnline`, `BusinessShortCode = Store Number`, `PartyB = actual Till Number`, and Base64(`Store Number + Passkey + Timestamp`).
+
+Safaricom must enable Buy Goods STK Push for this exact Store Number/Till pairing. Do not switch to production until Safaricom confirms the configuration and restaurant management approves the menu prices and fees.
+
+## Cloudflare callback protection
+
+The Worker must have a secret binding named `MPESA_CALLBACK_TOKEN`. The Apps Script `MPESA_CALLBACK_URL` must be:
+
+```text
+https://best-portfolio-for-restaurant.samterrencekabatha.workers.dev/api/webhooks/mpesa?token=YOUR_MPESA_CALLBACK_TOKEN
 ```
 
-4. Save. Run `initializeLeRustiqueOrdering()` manually once from the editor. Approve the requested spreadsheet permission. It adds only `Orders`, `OrderItems` and `OrderEvents` to the existing spreadsheet; it does not recreate or alter Customers, Messages, Media or AI_Log.
-5. Deploy a new version of the existing Web App deployment. Keep **Execute as: Me** and the same access policy used by the existing chat service.
-6. Test chat registration, chat messages and image retrieval before testing orders.
+This token is shared only between Cloudflare and the callback URL stored in Apps Script. Never put it in browser code or GitHub. Keep the existing `GATEWAY_SECRET`, `APPS_SCRIPT_EXEC_URL` and `ALLOWED_ORIGIN` Worker settings unchanged.
 
-## Customer authentication contract
+## Sandbox acceptance checks
 
-The order page reads the existing same-origin localStorage session key `le-rustique-chat-session-v1` and submits `customerId` and `sessionToken`. The Apps Script validates the token hash against the existing Customers sheet via `customerFromSession_()`. It does not accept customer name or email as trusted order identity.
+- Registration, chat, media and guest assistant still work.
+- Checkout requires the existing registered session.
+- Browser and server totals reconcile.
+- Retrying a checkout with the same idempotency key returns the same order rather than duplicating its records.
+- STK uses the saved server total, normalized Kenyan phone, Store Number, actual Till Number and `CustomerBuyGoodsOnline`.
+- A successful callback updates the Transactions row with receipt and marks the order `PAID`.
+- Failed, mismatched, duplicate and uncertain callback states never mark an order paid.
+- The browser never collects an M-Pesa PIN and never treats a sent prompt as proof of payment.
 
-Customers must register in the existing guest experience before placing an order. There is no second registration flow.
-
-## API requests
-
-`createOrder` request fields: `action`, `customerId`, `sessionToken`, `phone`, `serviceType` (`dine-in`, `takeaway`, `delivery`, `pool`, or `dining-pool`), `tableNumber`, `preferredTime`, `deliveryAddress`, `notes`, `paymentMethod`, `items: [{id, quantity}]`.
-
-Pool bookings derive adult and child pass quantities from the guest counts entered at checkout; the page replaces manually-added pool-pass quantities with those counts to avoid double charging. The booking type is stored server-side. Order-event rows follow the `OrderEvents` header order.
-
-`getMyOrders` request fields: `action`, `customerId`, `sessionToken`.
-
-Menu prices are validated server-side in `OrderingExtension.gs`; browser-submitted prices are ignored. Current menu prices are placeholders and must be confirmed by restaurant management before accepting live orders.
-
-## Payment and production boundary
-
-This stage records authenticated order requests only. M-Pesa STK Push, Daraja credentials, callback validation, payment reconciliation, kitchen staff authorization and production analytics are **not** activated by this extension. Do not describe an order as paid until a server-verified Daraja callback updates its payment record. Never collect an M-Pesa PIN or card details in the browser.
-
-## End-to-end spreadsheet verification
-
-After the ordering extension and route cases have been saved and deployed in the existing Apps Script project:
-
-1. Submit one clearly labelled test booking through an authenticated customer session. Use a note such as **TEST ONLY — DO NOT PREPARE OR CHARGE** so staff can distinguish it from a real guest request.
-2. Copy the returned order ID (format `LR-...`).
-3. In the Apps Script editor, add a temporary wrapper such as `function auditLatestTest(){ Logger.log(JSON.stringify(verifyLeRustiqueOrderRecords('LR-YYMMDD-HHMMSS-ABCD'))); }`, replacing the sample with the exact returned ID, then select and run `auditLatestTest`.
-4. Confirm the audit reports `success: true` and all checks pass: one Orders row, matching OrderItems rows, at least one OrderEvents row, valid line arithmetic, reconciled subtotal/total, `BOOKING_REQUESTED`, and `NOT_STARTED` payment status.
-5. Open the three spreadsheet tabs and visually confirm that the same order ID appears in all relevant rows. Do not delete the test record until management has reviewed it; mark it clearly as a test and ensure the team does not prepare or charge it.
-
-The audit helper reports counts, totals and integrity checks only; it does not expose customer contact details. If the audit fails, retain the test record and investigate before any public release.
+Menu prices in `OrderingExtension.gs` are server-authoritative. Confirm them with management before enabling live collections.
