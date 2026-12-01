@@ -1,21 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { Bot, ImagePlus, LoaderCircle, LogOut, MessageCircle, Send, ShieldCheck, UserRound, X } from 'lucide-react';
+import { Bot, ImagePlus, LoaderCircle, LogOut, MessageCircle, Send, UserRound, X } from 'lucide-react';
 import {
-  TURNSTILE_SITE_KEY, askGuestAI, clearSession, fetchMessages,
+  askGuestAI, clearSession, fetchMessages,
   fetchPrivateImage, readSession, registerCustomer, sendImageMessage, sendText,
   uploadImage, type ChatMessage, type ChatSession,
 } from '../lib/chat-api';
 
 declare global {
-  interface Window {
-    turnstile?: {
-      render: (container: HTMLElement, options: Record<string, unknown>) => string;
-      execute: (widgetId: string, options?: { action?: string }) => void;
-      getResponse: (widgetId: string) => string;
-      reset: (widgetId: string) => void;
-      remove: (widgetId: string) => void;
-    };
-  }
+  interface Window {}
 }
 
 export default function ChatWidget() {
@@ -29,82 +21,8 @@ export default function ChatWidget() {
   const [status, setStatus] = useState('Connecting');
   const [error, setError] = useState('');
   const [images, setImages] = useState<Record<string, string>>({});
-  const [captchaReady, setCaptchaReady] = useState(false);
-  const captchaRef = useRef<HTMLDivElement>(null);
-  const widgetId = useRef<string | null>(null);
-  const tokenResolver = useRef<((token: string) => void) | null>(null);
-  const captchaInFlight = useRef(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (document.querySelector('script[data-turnstile]')) {
-      if (window.turnstile) setCaptchaReady(true);
-      else document.querySelector('script[data-turnstile]')?.addEventListener('load', () => setCaptchaReady(true), { once: true });
-      return;
-    }
-    const script = document.createElement('script');
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-    script.async = true; script.defer = true; script.dataset.turnstile = 'true';
-    script.onload = () => setCaptchaReady(true);
-    script.onerror = () => setError('Could not load anti-spam verification. Please check your connection.');
-    document.head.appendChild(script);
-  }, []);
-
-  useEffect(() => {
-    if (!captchaReady || !captchaRef.current || !window.turnstile || widgetId.current) return;
-    widgetId.current = window.turnstile.render(captchaRef.current, {
-      sitekey: TURNSTILE_SITE_KEY,
-      size: 'normal',
-      appearance: 'execute',
-      execution: 'execute',
-      callback: (token: string) => { tokenResolver.current?.(token); tokenResolver.current = null; },
-      'error-callback': () => { tokenResolver.current?.(''); tokenResolver.current = null; setError('Anti-spam verification failed. Please try again.'); },
-      'expired-callback': () => { tokenResolver.current?.(''); tokenResolver.current = null; },
-    });
-    return () => {
-      if (widgetId.current && window.turnstile) window.turnstile.remove(widgetId.current);
-      widgetId.current = null;
-    };
-  }, [captchaReady]);
-
-  const getCaptchaToken = useCallback(async (): Promise<string> => {
-    if (!widgetId.current || !window.turnstile) {
-      throw new Error('Anti-spam verification is still loading. Please try again.');
-    }
-    if (captchaInFlight.current) {
-      throw new Error('Please wait for the current anti-spam check to finish.');
-    }
-
-    const id = widgetId.current;
-    captchaInFlight.current = true;
-    try {
-      return await new Promise<string>((resolve, reject) => {
-        const timeout = window.setTimeout(() => {
-          tokenResolver.current = null;
-          reject(new Error('Anti-spam verification timed out. Please try again.'));
-        }, 45000);
-
-        tokenResolver.current = token => {
-          window.clearTimeout(timeout);
-          if (!token) reject(new Error('Anti-spam verification failed. Please try again.'));
-          else resolve(token);
-        };
-
-        try {
-          window.turnstile!.reset(id);
-          window.turnstile!.execute(id, { action: 'guest_chat' });
-        } catch (error) {
-          window.clearTimeout(timeout);
-          tokenResolver.current = null;
-          reject(error instanceof Error ? error : new Error('Anti-spam verification could not start.'));
-        }
-      });
-    } finally {
-      tokenResolver.current = null;
-      captchaInFlight.current = false;
-    }
-  }, []);
 
   const refresh = useCallback(async () => {
     if (!session) return;
@@ -149,8 +67,7 @@ export default function ChatWidget() {
   async function handleRegister(event: FormEvent) {
     event.preventDefault(); setBusy(true); setError('');
     try {
-      const token = await getCaptchaToken();
-      const next = await registerCustomer({ name, email, consent, turnstileToken: token });
+      const next = await registerCustomer({ name, email, consent });
       setSession(next); setStatus('Connected');
     } catch (e) { setError(e instanceof Error ? e.message : 'Registration failed.'); }
     finally { setBusy(false); }
@@ -162,8 +79,7 @@ export default function ChatWidget() {
     if (!session || !text || busy) return;
     setBusy(true); setError('');
     try {
-      const token = await getCaptchaToken();
-      await sendText(session, text, token);
+      await sendText(session, text);
       setDraft('');
       await refresh();
       const lower = text.toLowerCase();
@@ -171,8 +87,7 @@ export default function ChatWidget() {
         : lower.startsWith('ai,') ? text.slice(3).trim()
         : lower.startsWith('le rustique assistant') ? text.replace(/^le rustique assistant/i, '').trim() : '';
       if (question) {
-        const aiToken = await getCaptchaToken();
-        await askGuestAI(session, question, context, aiToken);
+        await askGuestAI(session, question, context);
         await refresh();
       }
     } catch (e) { setError(e instanceof Error ? e.message : 'Message could not be sent.'); }
@@ -183,10 +98,8 @@ export default function ChatWidget() {
     if (!session || !file || busy) return;
     setBusy(true); setError('');
     try {
-      const uploadToken = await getCaptchaToken();
-      const media = await uploadImage(session, file, uploadToken);
-      const sendToken = await getCaptchaToken();
-      await sendImageMessage(session, media.mediaId, sendToken);
+      const media = await uploadImage(session, file);
+      await sendImageMessage(session, media.mediaId);
       await refresh();
     } catch (e) { setError(e instanceof Error ? e.message : 'Image upload failed.'); }
     finally { setBusy(false); if (fileRef.current) fileRef.current.value = ''; }
@@ -209,9 +122,7 @@ export default function ChatWidget() {
           <label>Your name<input required minLength={2} maxLength={80} value={name} onChange={e => setName(e.target.value)} autoComplete="name" /></label>
           <label>Email address<input required type="email" maxLength={160} value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" /></label>
           <label className="consent-row"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} required /><span>I agree to the use of my details to provide this guest chat service. I understand that email ownership is not verified in this initial release.</span></label>
-          <div ref={captchaRef} className="turnstile-mount" />
-          <div className="captcha-status">{captchaReady ? 'Complete the anti-spam check if prompted, then register' : 'Loading anti-spam protection…'}</div>
-          <button className="chat-submit" disabled={busy || !consent || !captchaReady}>{busy ? <LoaderCircle className="spin" size={17} /> : <ShieldCheck size={17} />} Register securely</button>
+          <button className="chat-submit" disabled={busy || !consent}>{busy ? <LoaderCircle className="spin" size={17} /> : <MessageCircle size={17} />} Register</button>
           <p className="privacy-note">Your session is protected by a server-issued token. Please do not share sensitive payment details in chat.</p>
         </form>
       ) : (
