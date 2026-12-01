@@ -1,33 +1,33 @@
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
 (() => {
-  if (window.Samuel || document.getElementById("lr-samuel-companion")) return;
+  if (window.TEX || document.getElementById("lr-tex-companion")) return;
 
   const css = `
-    #lr-samuel-companion{--status:#239b62;position:fixed;right:18px;bottom:12px;width:210px;z-index:99999;text-align:center;font-family:Arial,sans-serif;transition:opacity .25s}
-    #lr-samuel-companion canvas{display:block;width:210px;height:245px;cursor:pointer}
-    #lr-samuel-companion .lr-bubble{position:relative;margin-bottom:-5px;padding:12px;background:#fff;border:1px solid var(--status);border-radius:15px;box-shadow:0 5px 25px #0002;text-align:left;font-size:13px}
-    #lr-samuel-companion .lr-bubble strong{display:block;margin-bottom:5px;color:var(--status)}
-    #lr-samuel-companion .lr-bubble small{color:#65736a;line-height:1.5}
-    #lr-samuel-companion .lr-bubble:after{content:"";position:absolute;bottom:-7px;left:50%;width:12px;height:12px;background:#fff;border-right:1px solid var(--status);border-bottom:1px solid var(--status);transform:rotate(45deg)}
-    #lr-samuel-companion .lr-brand{margin-top:0;color:#64736a;font-size:10px;letter-spacing:2px;font-weight:bold}
-    #lr-samuel-companion .lr-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--status)}
-    @media(max-width:600px){#lr-samuel-companion{right:4px;transform:scale(.82);transform-origin:bottom right}}
-    @media(prefers-reduced-motion:reduce){#lr-samuel-companion{transition:none}}
+    #lr-tex-companion{--status:#239b62;position:fixed;right:18px;bottom:12px;width:210px;z-index:99999;text-align:center;font-family:Arial,sans-serif;transition:opacity .25s}
+    #lr-tex-companion canvas{display:block;width:210px;height:245px;cursor:pointer}
+    #lr-tex-companion .lr-bubble{position:relative;margin-bottom:-5px;padding:12px;background:#fff;border:1px solid var(--status);border-radius:15px;box-shadow:0 5px 25px #0002;text-align:left;font-size:13px}
+    #lr-tex-companion .lr-bubble strong{display:block;margin-bottom:5px;color:var(--status)}
+    #lr-tex-companion .lr-bubble small{color:#65736a;line-height:1.5}
+    #lr-tex-companion .lr-bubble:after{content:"";position:absolute;bottom:-7px;left:50%;width:12px;height:12px;background:#fff;border-right:1px solid var(--status);border-bottom:1px solid var(--status);transform:rotate(45deg)}
+    #lr-tex-companion .lr-brand{margin-top:0;color:#64736a;font-size:10px;letter-spacing:2px;font-weight:bold}
+    #lr-tex-companion .lr-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--status)}
+    @media(max-width:600px){#lr-tex-companion{right:4px;transform:scale(.82);transform-origin:bottom right}}
+    @media(prefers-reduced-motion:reduce){#lr-tex-companion{transition:none}}
   `;
   const style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
 
   const root = document.createElement("aside");
-  root.id = "lr-samuel-companion";
-  root.setAttribute("aria-label", "Samuel website companion");
-  root.innerHTML = '<div class="lr-bubble" role="status" aria-live="polite"><strong id="lr-samuel-title">Samuel</strong><small id="lr-samuel-text">Hello! Welcome to Le Rustique.</small></div><canvas id="lr-samuel-canvas" width="420" height="490" aria-label="Animated 3D Samuel companion"></canvas><div class="lr-brand"><span class="lr-dot"></span>SAMUEL · YOUR COMPANION</div>';
+  root.id = "lr-tex-companion";
+  root.setAttribute("aria-label", "TEX western website companion");
+  root.innerHTML = '<div class="lr-bubble" role="status" aria-live="polite"><strong id="lr-tex-title">TEX</strong><small id="lr-tex-text">Howdy! Welcome to Le Rustique.</small></div><canvas id="lr-tex-canvas" width="420" height="490" aria-label="Animated 3D TEX cowboy companion"></canvas><div class="lr-brand"><span class="lr-dot"></span>TEX · YOUR WESTERN COMPANION</div>';
   document.body.appendChild(root);
 
   const canvas = root.querySelector("canvas");
-  const title = root.querySelector("#lr-samuel-title");
-  const text = root.querySelector("#lr-samuel-text");
+  const title = root.querySelector("#lr-tex-title");
+  const text = root.querySelector("#lr-tex-text");
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 210 / 245, .1, 100);
   camera.position.set(0, .1, 7);
@@ -52,7 +52,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const material = (color, roughness = .7, metalness = 0) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness });
   const skin = material(0x874e31), skinLight = material(0xa66b49);
-  const hair = material(0x17120f), jacket = material(0x194d3b);
+  const hair = material(0x17120f), jacket = material(0x704326), cowboyHat = material(0x5b3824), hatBand = material(0xc49a52, .45, .25);
   const shirt = material(0xf2eee3), black = material(0x171513);
   const eyeWhite = material(0xfffdf7), iris = material(0x3d2418);
   const gold = material(0xc9a13b, .35, .6);
@@ -100,13 +100,24 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   ball(head, 0, -.35, .12, .46, .32, .40, skin);
   ball(head, -.60, -.02, 0, .13, .20, .12, skin);
   ball(head, .60, -.02, 0, .13, .20, .12, skin);
-  ball(head, 0, .55, -.015, .63, .33, .51, hair);
-
-  for (let i = 0; i < 17; i++) {
-    const a = i / 17 * Math.PI * 2;
-    ball(head, Math.cos(a) * .48, .67 + Math.sin(a) * .10, Math.sin(a) * .40, .105, .105, .105, hair);
-  }
-  for (let i = 0; i < 5; i++) ball(head, (i - 2) * .17, .78, .08, .10, .09, .12, hair);
+  // TEX's broad-brimmed western hat: brim, crown and gold-brown hatband.
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(.82, .78, .085, 48), cowboyHat);
+  brim.position.set(0, .67, -.015);
+  brim.scale.z = .82;
+  head.add(brim);
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(.39, .47, .62, 40), cowboyHat);
+  crown.position.set(0, .98, -.015);
+  crown.scale.z = .88;
+  crown.rotation.z = -.035;
+  head.add(crown);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(.405, .035, 10, 48), hatBand);
+  band.position.set(0, .82, -.015);
+  band.rotation.x = Math.PI / 2;
+  band.scale.set(1, .88, 1);
+  head.add(band);
+  // Short dark hair remains visible at the temples under the hat.
+  ball(head, -.49, .34, .02, .13, .22, .13, hair);
+  ball(head, .49, .34, .02, .13, .22, .13, hair);
 
   const eyes = [];
   for (const x of [-.22, .22]) {
@@ -155,7 +166,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   }
 
   const configs = {
-    idle: { color: 0x239b62, title: "Samuel" },
+    idle: { color: 0x239b62, title: "TEX" },
     success: { color: 0x239b62, title: "Operation successful" },
     error: { color: 0xdc3535, title: "Attention required" },
     login: { color: 0xc9a13b, title: "Welcome" },
@@ -173,7 +184,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     head.rotation.z = status === "error" ? -.08 : (status === "success" || status === "award" ? .08 : 0);
   }
 
-  window.Samuel = {
+  window.TEX = {
     setStatus,
     success: message => setStatus("success", message || "Everything went well!"),
     error: message => setStatus("error", message || "Something needs attention."),
@@ -189,7 +200,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     targetX = ((event.clientX - rect.left) / rect.width - .5) * .5;
     targetY = ((event.clientY - rect.top) / rect.height - .5) * .25;
   });
-  canvas.addEventListener("click", () => window.Samuel.setStatus("idle", "I am here to accompany you!"));
+  canvas.addEventListener("click", () => window.TEX.setStatus("idle", "Howdy! I am here if you need a hand."));
 
   let previousScroll = window.scrollY;
   window.addEventListener("scroll", () => {
