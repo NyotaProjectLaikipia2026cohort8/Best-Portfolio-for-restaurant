@@ -1,1849 +1,211 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Le Rustique Restaurant Bar and accommodation</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
 
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&amp;family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
-  <!-- =======================================================
-  * Template Name: Instant
-  * Template URL: https://bootstrapmade.com/newtemplate-bootstrap-website-template/
-  * Updated: Jul 07 2025 with Bootstrap v5.3.7
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f3e9">
+<title>TEX | Your Digital Companion</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#f7f3e9,#e8dcc3);color:#30251c;min-height:100vh}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:3px;font-size:23px;color:#75451f}
+.logo span{color:#b58a45}
+.status{font-size:12px;color:#477b43}
+main{min-height:75vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:30px 8%}
+.intro h1{font-size:clamp(42px,6vw,76px);margin:0 0 15px;line-height:1}
+.intro h1 span{color:#a36b30}
+.intro p{font-size:18px;line-height:1.7;color:#665849;max-width:480px}
+.tag{display:inline-block;background:#ead9bd;padding:9px 15px;border-radius:30px;font-size:12px;letter-spacing:2px}
+button{border:0;background:#87552b;color:white;padding:13px 22px;border-radius:30px;cursor:pointer;font-weight:bold;margin:7px 5px 7px 0}
+button:hover{background:#593719}
+.stage{height:490px;position:relative;border-radius:30px;background:radial-gradient(ellipse,#fffaf0,#e4d2b4);overflow:hidden;box-shadow:0 20px 60px #59432730}
+#avatar{width:100%;height:100%;display:block}
+.speech{position:absolute;top:20px;left:20px;right:20px;background:white;padding:15px 18px;border-radius:17px;box-shadow:0 5px 20px #0002;font-size:14px;line-height:1.5}
+.speech:after{content:"";position:absolute;bottom:-10px;left:55%;border-width:10px 10px 0;border-style:solid;border-color:white transparent transparent}
+.chat{position:fixed;right:20px;bottom:20px;width:min(350px,calc(100% - 40px));background:white;border-radius:20px;box-shadow:0 10px 45px #0003;overflow:hidden;z-index:5}
+.chat-head{background:#75451f;color:white;padding:15px;font-weight:bold}
+.messages{height:180px;padding:14px;overflow-y:auto;font-size:13px}
+.msg{padding:10px 12px;background:#f1eadf;border-radius:12px;margin:7px 0;max-width:90%;line-height:1.5}
+.msg.user{margin-left:auto;background:#e4d2b4}
+.chat-form{display:flex;padding:10px;gap:7px;border-top:1px solid #eee}
+.chat-form input{min-width:0;flex:1;border:1px solid #ddd;border-radius:20px;padding:11px}
+.chat-form button{margin:0;padding:10px 15px}
+footer{text-align:center;padding:25px;color:#887966;font-size:12px}
+@media(max-width:750px){main{grid-template-columns:1fr;padding:15px 6%}.stage{height:400px}.intro{text-align:center}.chat{position:relative;right:auto;bottom:auto;margin:15px auto 25px}}
+</style>
 </head>
-
-<body class="index-page" data-aos-easing="ease-in-out" data-aos-duration="600" data-aos-delay="0">
-
-  <header id="header" class="header d-flex align-items-center fixed-top">
-    <div class="container position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.webp" alt=""> -->
-        <h1 class="sitename">Le Rustique Hotel</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="#hero" class="active">Home</a></li>
-          <li><a href="#about" class="">About</a></li>
-          <li><a href="#features" class="">Features</a></li>
-          <li><a href="#services" class="">Services</a></li>
-          <li><a href="#pricing" class="">Pricing</a></li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li>
-          <li><a href="#contact" class="">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
-
-      <a class="btn-getstarted" href="index.html#about">Get Started</a>
-
-    </div>
-  </header>
-
-  <main class="main">
-
-    <!-- Hero Section -->
-    <section id="hero" class="hero section">
-      <div class="container">
-        <div class="hero-wrapper">
-
-          <div class="hero-main-content text-center">
-            <h1 class="hero-title aos-init aos-animate" data-aos="zoom-in" data-aos-delay="200">
-              Transform Your Workflow With<br>
-              <span class="typed" data-typed-items="Exotic Food menu,Seamless Integration,Robust Booking Platform">Robust Booking Platform</span><span class="typed-cursor" aria-hidden="true">|</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true">|</span><span class="typed-cursor" aria-hidden="true">|</span><span class="typed-cursor" aria-hidden="true">|</span><span class="typed-cursor" aria-hidden="true">|</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true">|</span>
-            </h1>
-
-            <p class="hero-description aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
-              Our innovative platform empowers businesses to enhance their productivity and achieve unparalleled operational efficiency across diverse industries.
-            </p>
-
-            <div class="hero-actions aos-init aos-animate" data-aos="fade-up" data-aos-delay="400">
-              <a href="#" class="action-btn primary">
-                <span>Discover More Today</span>
-                <i class="bi bi-arrow-right"></i>
-              </a>
-              <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="action-btn secondary glightbox">
-                <i class="bi bi-play-circle"></i>
-                <span>Watch a Quick Demo</span>
-              </a>
-            </div>
-
-            <div class="hero-image-showcase aos-init aos-animate" data-aos="fade-up" data-aos-delay="500">
-              <div class="image-wrapper">
-                <img src="assets/img/about/about-18.webp" class="img-fluid" alt="Strategic Overview">
-                <div class="floating-card card-1 aos-init aos-animate" data-aos="fade-right" data-aos-delay="600">
-                  <div class="card-content">
-                    <div class="card-icon">
-                      <i class="bi bi-graph-up-arrow"></i>
-                    </div>
-                    <div class="card-info">
-                      <h4><span data-purecounter-start="0" data-purecounter-end="89" class="purecounter" data-purecounter-duration="0">89</span>%</h4>
-                      <p>Success Benchmark</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="floating-card card-2 aos-init aos-animate" data-aos="fade-left" data-aos-delay="700">
-                  <div class="card-content">
-                    <div class="card-icon">
-                      <i class="bi bi-people"></i>
-                    </div>
-                    <div class="card-info">
-                      <h4><span data-purecounter-start="0" data-purecounter-end="500" class="purecounter" data-purecounter-duration="0">500</span>+</h4>
-                      <p>Satisfied Clients</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </div>
-    </section><!-- /Hero Section -->
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row align-items-center justify-content-between g-lg-5">
-          <div class="col-lg-6 aos-init aos-animate" data-aos="fade-right" data-aos-delay="200">
-            <div class="image-wrapper">
-              <img src="assets/img/about/about-portrait-7.webp" class="img-fluid rounded" alt="About Us Image">
-            </div>
-          </div>
-
-          <div class="col-lg-6 aos-init aos-animate" data-aos="fade-left" data-aos-delay="300">
-            <div class="content">
-              <h2 class="mb-4">Our Story</h2>
-              <h5 class="mb-4">Crafting innovative solutions since 2016</h5>
-
-              <p>Bringing your exotic food and beverages at the heart of Nanyuki quite affordable for your pockets to up to date menu with selected specialized chefs and baristas then clean expensive soap at accommodation.</p>
-
-              <div class="features-list mt-5 aos-init aos-animate" data-aos="fade-up" data-aos-delay="400">
-                <div class="row g-4">
-                  <div class="col-md-6">
-                    <div class="feature-item">
-                      <i class="bi bi-award"></i>
-                      <h5>Excellence</h5>
-                      <p>savor every moment at Le Rustique Bar and Restaurant and you will not be dissapointed in us trying meeting your expectations.</p>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="feature-item">
-                      <i class="bi bi-lightbulb"></i>
-                      <h5>Innovation</h5>
-                      <p>A few modern ideas to meet your ambient needs for a nicer relaxing place from home.</p>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="feature-item">
-                      <i class="bi bi-people"></i>
-                      <h5>Community</h5>
-                      <p>Engage with a community of high end professionals coming together to share this magical place.</p>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="feature-item">
-                      <i class="bi bi-graph-up-arrow"></i>
-                      <h5>Growth</h5>
-                      <p>Le Rustique Bar and Restaurant has shown a growth rater reduction in-house but with time and money this could improve.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-5 aos-init aos-animate" data-aos="fade-up" data-aos-delay="600">
-                <a href="#" class="btn btn-primary me-3">Learn More</a>
-                <a href="#" class="btn btn-outline-primary">Contact Us</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /About Section -->
-
-    <!-- Features Section -->
-    <section id="features" class="features section">
-
-      <!-- Section Title -->
-      <div class="container section-title aos-init aos-animate" data-aos="fade-up">
-        <h2>Our Plan</h2>
-        <p>Necessary for you to know about our upward strategies in maintaining this place to be the best place for you.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row align-items-center mb-5">
-          <div class="col-lg-6 aos-init aos-animate" data-aos="fade-right" data-aos-delay="150">
-            <div class="intro-content">
-              <h2>Powerful features to accelerate growth</h2>
-              <p>Outdoor dining place which is quite rare in most places in and around Nanyuki.</p>
-              <div class="feature-stats">
-                <div class="stat-item">
-                  <span class="stat-number">150+</span>
-                  <span class="stat-label">Features</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-number">99.9%</span>
-                  <span class="stat-label">Uptime</span>
-                </div>
-                <div class="stat-item">
-                  <span class="stat-number">24/7</span>
-                  <span class="stat-label">Support</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6 aos-init aos-animate" data-aos="fade-left" data-aos-delay="200">
-            <div class="intro-image">
-              <img src="assets/img/features/features-2.webp" alt="Features" class="img-fluid">
-            </div>
-          </div>
-        </div>
-
-        <div class="features-grid">
-          <div class="feature-item aos-init aos-animate" data-aos="flip-up" data-aos-delay="250">
-            <div class="feature-number">01</div>
-            <div class="feature-content">
-              <div class="feature-icon">
-                <i class="bi bi-lightning-charge"></i>
-              </div>
-              <h4>Lightning Fast Performance</h4>
-              <p>Outdoor lighting is a feature we as Le Rustique Restaurant and Bar has established since your last visit.</p>
-              <div class="feature-tags">
-                <span class="tag">Speed</span>
-                <span class="tag">Optimization</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="feature-item aos-init aos-animate" data-aos="flip-up" data-aos-delay="300">
-            <div class="feature-number">02</div>
-            <div class="feature-content">
-              <div class="feature-icon">
-                <i class="bi bi-shield-check"></i>
-              </div>
-              <h4>Enterprise Security</h4>
-              <p>Around the clock security on both physical and logical parameters. Highly trained and civilised guardsmen at your service to keeping you and your loved ones safe.</p>
-              <div class="feature-tags">
-                <span class="tag">Secure</span>
-                <span class="tag">Protected</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="feature-item aos-init aos-animate" data-aos="flip-up" data-aos-delay="350">
-            <div class="feature-number">03</div>
-            <div class="feature-content">
-              <div class="feature-icon">
-                <i class="bi bi-people-fill"></i>
-              </div>
-              <h4>Team Collaboration</h4>
-              <p>Highly trained and specialized team of chefs, baristers, stewards, rooms specialists ready to make you feel home and comfortable at the expense of yours</p>
-              <div class="feature-tags">
-                <span class="tag">Teamwork</span>
-                <span class="tag">Sync</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="feature-item aos-init aos-animate" data-aos="flip-up" data-aos-delay="400">
-            <div class="feature-number">04</div>
-            <div class="feature-content">
-              <div class="feature-icon">
-                <i class="bi bi-graph-up-arrow"></i>
-              </div>
-              <h4>Advanced Analytics</h4>
-              <p>Specialized in analysis of data sent to our platforms on social media and other digital platforms packaging your reviews for a better service delivery in the future.</p>
-              <div class="feature-tags">
-                <span class="tag">Data</span>
-                <span class="tag">Insights</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="feature-item aos-init aos-animate" data-aos="flip-up" data-aos-delay="450">
-            <div class="feature-number">05</div>
-            <div class="feature-content">
-              <div class="feature-icon">
-                <i class="bi bi-gear-fill"></i>
-              </div>
-              <h4>Smart Automation</h4>
-              <p>Good news we have our new automatic replying emails for our bookings platforms so you do not have to wait for a reply in hours but get your replies almost instantaneous.</p>
-              <div class="feature-tags">
-                <span class="tag">AI</span>
-                <span class="tag">Workflow</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="feature-item aos-init aos-animate" data-aos="flip-up" data-aos-delay="500">
-            <div class="feature-number">06</div>
-            <div class="feature-content">
-              <div class="feature-icon">
-                <i class="bi bi-cloud-arrow-up"></i>
-              </div>
-              <h4>Cloud Integration</h4>
-              <p>Your data is safely secured on our cloud computing platforms which are discrete and secured to keep your data safe between you and Le Rustique Bar and Restaurant.</p>
-              <div class="feature-tags">
-                <span class="tag">Cloud</span>
-                <span class="tag">Scalable</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Features Section -->
-
-    <!-- Features Tabs Section -->
-    <section id="features-tabs" class="features-tabs section">
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="tabs-wrapper">
-          <ul class="nav nav-tabs aos-init aos-animate" data-aos="fade-up" data-aos-delay="100" role="tablist">
-
-            <li class="nav-item" role="presentation">
-              <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#features-tabs-tab-1" aria-selected="true" role="tab">
-                <div class="tab-icon">
-                  <i class="bi bi-rocket-takeoff"></i>
-                </div>
-                <div class="tab-content">
-                  <h5>Innovation</h5>
-                  <span>Cutting-edge solutions</span>
-                </div>
-              </a>
-            </li><!-- End tab nav item -->
-
-            <li class="nav-item" role="presentation">
-              <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tabs-tab-2" aria-selected="false" tabindex="-1" role="tab">
-                <div class="tab-icon">
-                  <i class="bi bi-shield-shaded"></i>
-                </div>
-                <div class="tab-content">
-                  <h5>Security</h5>
-                  <span>Advanced protection</span>
-                </div>
-              </a>
-            </li><!-- End tab nav item -->
-
-            <li class="nav-item" role="presentation">
-              <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tabs-tab-3" aria-selected="false" tabindex="-1" role="tab">
-                <div class="tab-icon">
-                  <i class="bi bi-lightning-charge"></i>
-                </div>
-                <div class="tab-content">
-                  <h5>Performance</h5>
-                  <span>Lightning fast speed</span>
-                </div>
-              </a>
-            </li><!-- End tab nav item -->
-
-            <li class="nav-item" role="presentation">
-              <a class="nav-link" data-bs-toggle="tab" data-bs-target="#features-tabs-tab-4" aria-selected="false" tabindex="-1" role="tab">
-                <div class="tab-icon">
-                  <i class="bi bi-heart-pulse"></i>
-                </div>
-                <div class="tab-content">
-                  <h5>Support</h5>
-                  <span>24/7 assistance</span>
-                </div>
-              </a>
-            </li><!-- End tab nav item -->
-
-          </ul>
-
-          <div class="tab-content aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
-
-            <div class="tab-pane fade active show" id="features-tabs-tab-1" role="tabpanel">
-              <div class="row align-items-center">
-
-                <div class="col-lg-5">
-              <div class="container section-title aos-init aos-animate" data-aos="fade-up">
-                  <div class="content-wrapper">
-                    <div class="icon-badge">
-                      <i class="bi bi-rocket-takeoff"></i>
-                    </div>
-                    <h3>Innovation Excellence</h3>
-                    <p>We encourage you to fully engage with each activity, reflect deeply and challenge yourself to build new skills.</p>
-
-                    <div class="feature-grid">
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Exceptional since opening coupled with ❤ Love</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Serene outdoor dining experienced service delivery</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Fast and secure outdoor internet</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Classic groove music to help you keep focus</span>
-                      </div>
-                    </div>
-
-                    <div class="stats-row">
-                      <div class="stat-item">
-                        <div class="stat-number">99%</div>
-                        <div class="stat-label">Uptime</div>
-                      </div>
-                      <div class="stat-item">
-                        <div class="stat-number">50K+</div>
-                        <div class="stat-label">Users</div>
-                      </div>
-                      <div class="stat-item">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Support</div>
-                      </div>
-                    </div>
-
-                    <a href="#" class="btn-primary">Learn More <i class="bi bi-arrow-right"></i></a>
-                  </div>
-                </div></div>
-
-                <div class="col-lg-7">
-                  <div class="visual-content">
-                    <div class="main-image">
-                      <img src="assets/img/features/features-4.webp" alt="" class="img-fluid">
-                      <div class="floating-card">
-                        <i class="bi bi-graph-up-arrow"></i>
-                        <div class="card-content">
-                          <span>Performance</span>
-                          <strong>+85% Improvement</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div><!-- End tab content item -->
-
-            <div class="tab-pane fade" id="features-tabs-tab-2" role="tabpanel">
-              <div class="row align-items-center">
-
-                <div class="col-lg-5">
-                  <div class="content-wrapper">
-                    <div class="icon-badge">
-                      <i class="bi bi-shield-shaded"></i>
-                    </div>
-                    <h3>Advanced Security</h3>
-                    <p>Neque porro quisquam est qui dolorem ipsum quia dolor sit amet consectetur adipisci velit sed quia non numquam eius modi tempora incidunt ut labore.</p>
-
-                    <div class="feature-grid">
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Temporibus autem quibusdam et aut officiis</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Nam libero tempore cum soluta nobis</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Itaque earum rerum hic tenetur a sapiente</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Quis autem vel eum iure reprehenderit qui</span>
-                      </div>
-                    </div>
-
-                    <div class="stats-row">
-                      <div class="stat-item">
-                        <div class="stat-number">256-bit</div>
-                        <div class="stat-label">Encryption</div>
-                      </div>
-                      <div class="stat-item">
-                        <div class="stat-number">ISO</div>
-                        <div class="stat-label">Certified</div>
-                      </div>
-                      <div class="stat-item">
-                        <div class="stat-number">GDPR</div>
-                        <div class="stat-label">Compliant</div>
-                      </div>
-                    </div>
-
-                    <a href="#" class="btn-primary">Learn More <i class="bi bi-arrow-right"></i></a>
-                  </div>
-                </div>
-
-                <div class="col-lg-7">
-                  <div class="visual-content">
-                    <div class="main-image">
-                      <img src="assets/img/features/features-2.webp" alt="" class="img-fluid">
-                      <div class="floating-card">
-                        <i class="bi bi-shield-check"></i>
-                        <div class="card-content">
-                          <span>Security</span>
-                          <strong>Military Grade</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div><!-- End tab content item -->
-
-            <div class="tab-pane fade" id="features-tabs-tab-3" role="tabpanel">
-              <div class="row align-items-center">
-
-                <div class="col-lg-5">
-                  <div class="content-wrapper">
-                    <div class="icon-badge">
-                      <i class="bi bi-lightning-charge"></i>
-                    </div>
-                    <h3>Lightning Performance</h3>
-                    <p>Ut enim ad minima veniam quis nostrum exercitationem ullam corporis suscipit laboriosam nisi ut aliquid ex ea commodi consequatur quis autem vel.</p>
-
-                    <div class="feature-grid">
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Duis aute irure dolor in reprehenderit in voluptate</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Excepteur sint occaecat cupidatat non proident</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Sunt in culpa qui officia deserunt mollit</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Sed ut perspiciatis unde omnis iste natus</span>
-                      </div>
-                    </div>
-
-                    <div class="stats-row">
-                      <div class="stat-item">
-                        <div class="stat-number">0.5s</div>
-                        <div class="stat-label">Load Time</div>
-                      </div>
-                      <div class="stat-item">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label">Optimized</div>
-                      </div>
-                      <div class="stat-item">
-                        <div class="stat-number">CDN</div>
-                        <div class="stat-label">Global</div>
-                      </div>
-                    </div>
-
-                    <a href="#" class="btn-primary">Learn More <i class="bi bi-arrow-right"></i></a>
-                  </div>
-                </div>
-
-                <div class="col-lg-7">
-                  <div class="visual-content">
-                    <div class="main-image">
-                      <img src="assets/img/features/features-6.webp" alt="" class="img-fluid">
-                      <div class="floating-card">
-                        <i class="bi bi-speedometer2"></i>
-                        <div class="card-content">
-                          <span>Speed</span>
-                          <strong>Ultra Fast</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div><!-- End tab content item -->
-
-            <div class="tab-pane fade" id="features-tabs-tab-4" role="tabpanel">
-              <div class="row align-items-center">
-
-                <div class="col-lg-5">
-                  <div class="content-wrapper">
-                    <div class="icon-badge">
-                      <i class="bi bi-heart-pulse"></i>
-                    </div>
-                    <h3>Premium Support</h3>
-                    <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-
-                    <div class="feature-grid">
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Neque porro quisquam est qui dolorem ipsum</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Quia dolor sit amet consectetur adipisci velit</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Sed quia non numquam eius modi tempora</span>
-                      </div>
-                      <div class="feature-item">
-                        <i class="bi bi-check-circle-fill"></i>
-                        <span>Incidunt ut labore et dolore magnam aliquam</span>
-                      </div>
-                    </div>
-
-                    <div class="stats-row">
-                      <div class="stat-item">
-                        <div class="stat-number">24/7</div>
-                        <div class="stat-label">Available</div>
-                      </div>
-                      <div class="stat-item">
-                        <div class="stat-number">2min</div>
-                        <div class="stat-label">Response</div>
-                      </div>
-                      <div class="stat-item">
-                        <div class="stat-number">Expert</div>
-                        <div class="stat-label">Team</div>
-                      </div>
-                    </div>
-
-                    <a href="#" class="btn-primary">Learn More <i class="bi bi-arrow-right"></i></a>
-                  </div>
-                </div>
-
-                <div class="col-lg-7">
-                  <div class="visual-content">
-                    <div class="main-image">
-                      <img src="assets/img/features/features-1.webp" alt="" class="img-fluid">
-                      <div class="floating-card">
-                        <i class="bi bi-headset"></i>
-                        <div class="card-content">
-                          <span>Support</span>
-                          <strong>Always Here</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div><!-- End tab content item -->
-
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Features Tabs Section -->
-
-    <!-- Services Section -->
-    <section id="services" class="services section">
-
-      <!-- Section Title -->
-      <div class="container section-title aos-init aos-animate" data-aos="fade-up">
-        <h2>Services</h2>
-        <p>Welcome to our services page necessary with consideration and liquid fuga consultancy</p>
-      </div><!-- End Section Title -->
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row align-items-center">
-          <div class="col-lg-6">
-            <div class="intro-content aos-init aos-animate" data-aos="fade-right" data-aos-delay="100">
-              <div class="section-badge mb-3 aos-init aos-animate" data-aos="zoom-in" data-aos-delay="50">
-                <i class="bi bi-star-fill"></i>
-                <span>WHAT WE DO</span>
-              </div>
-              <h2 class="section-heading mb-4">Transforming Ideas into Outstanding Results</h2>
-              <p class="section-description mb-4">We believe in crafting exceptional experiences that drive meaningful growth for your business. Our dedicated team combines creativity with technical excellence to deliver solutions that make a difference.</p>
-              <a href="#" class="cta-button aos-init aos-animate" data-aos="fade-right" data-aos-delay="200">Communicate With Our community</a>
-            </div>
-          </div>
-          <div class="col-lg-6">
-            <div class="hero-visual aos-init aos-animate" data-aos="fade-left" data-aos-delay="150">
-              <img src="assets/img/services/services-1.webp" alt="Services" class="img-fluid">
-            </div>
-          </div>
-        </div>
-
-        <div class="services-grid mt-5">
-          <div class="row g-4">
-    <div class="container section-title aos-init aos-animate" data-aos="fade-up">
-           <!-- End Service Card -->
-    </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Services Section -->
-
-    <!-- Call To Action Section -->
-    <section id="call-to-action" class="call-to-action section light-background">
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="advertise-1 d-flex flex-column flex-lg-row gap-4 align-items-center position-relative">
-
-          <div class="content-left flex-grow-1 aos-init aos-animate" data-aos="fade-right" data-aos-delay="200">
-            <span class="badge text-uppercase mb-2">Don't Miss!</span>
-            <h2>Revolutionize Your Digital Experience Today</h2>
-            <p class="my-4">Strategia accelerates your business growth through innovative solutions and cutting-edge technology. Join thousands of satisfied customers who have transformed their operations.</p>
-
-            <div class="features d-flex flex-wrap gap-3 mb-4">
-              <div class="feature-item">
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Premium Support</span>
-              </div>
-              <div class="feature-item">
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Cloud Integration</span>
-              </div>
-              <div class="feature-item">
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Real-time Analytics</span>
-              </div>
-            </div>
-
-            <div class="cta-buttons d-flex flex-wrap gap-3">
-              
-              
-            </div>
-          </div>
-
-          <div class="content-right position-relative aos-init aos-animate" data-aos="fade-left" data-aos-delay="300">
-            <img src="assets/img/misc/misc-5.webp" alt="Digital Platform" class="img-fluid rounded-4">
-            <div class="floating-card">
-              <div class="card-icon">
-                <i class="bi bi-graph-up-arrow"></i>
-              </div>
-              <div class="card-content">
-                <span class="stats-number">245%</span>
-                <span class="stats-text">Growth Rate</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="decoration">
-            <div class="circle-1"></div>
-            <div class="circle-2"></div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section><!-- /Call To Action Section -->
-
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="testimonials section">
-
-      <!-- Section Title -->
-      <div class="container section-title aos-init aos-animate" data-aos="fade-up">
-        <h2>Testimonials</h2>
-        <p>Necessary for work trust with our customers to testify the art of Le Rustique here in Nanyuki </p>
-      </div><!-- End Section Title -->
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="testimonial-slider swiper init-swiper swiper-initialized swiper-horizontal swiper-backface-hidden">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 600,
-              "autoplay": {
-                "delay": 4000
-              },
-              "slidesPerView": 1,
-              "spaceBetween": 30,
-              "navigation": {
-                "nextEl": ".swiper-button-next",
-                "prevEl": ".swiper-button-prev"
-              },
-              "breakpoints": {
-                "768": {
-                  "slidesPerView": 2
-                },
-                "1200": {
-                  "slidesPerView": 3
-                }
-              }
-            }
-          </script>
-
-          <div class="swiper-wrapper" id="swiper-wrapper-d104cdc74d2ab8a1c" aria-live="off" style="transition-duration: 600ms; transform: translate3d(-780px, 0px, 0px);">
-
-            <!-- Testimonial Slide 1 -->
-            <!-- End Testimonial Slide -->
-
-            <!-- Testimonial Slide 2 -->
-            <!-- End Testimonial Slide -->
-
-            <!-- Testimonial Slide 3 -->
-            <!-- End Testimonial Slide -->
-
-            <!-- Testimonial Slide 4 -->
-            <!-- End Testimonial Slide -->
-
-            <!-- Testimonial Slide 5 -->
-            <!-- End Testimonial Slide -->
-
-          <div class="swiper-slide" role="group" aria-label="1 / 5" style="width: 230px; margin-right: 30px;" data-swiper-slide-index="0">
-              <div class="testimonial-item aos-init aos-animate" data-aos="zoom-in" data-aos-delay="500">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-m-12.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium totam rem aperiam eaque ipsa quae ab illo inventore veritatis.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>Ryan Thompson</h5>
-                  <span>Business Analyst</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div><div class="swiper-slide" role="group" aria-label="2 / 5" style="width: 230px; margin-right: 30px;" data-swiper-slide-index="1">
-              <div class="testimonial-item aos-init aos-animate" data-aos="zoom-in" data-aos-delay="600">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-f-10.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>Rachel Chen</h5>
-                  <span>Project Manager</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div><div class="swiper-slide swiper-slide-prev" role="group" aria-label="3 / 5" style="width: 230px; margin-right: 30px;" data-swiper-slide-index="2">
-              <div class="testimonial-item aos-init aos-animate" data-aos="zoom-in" data-aos-delay="200">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-f-12.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit sed eiusmod tempor.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>Jessica Martinez</h5>
-                  <span>UX Designer</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div><div class="swiper-slide swiper-slide-active" role="group" aria-label="4 / 5" style="width: 230px; margin-right: 30px;" data-swiper-slide-index="3">
-              <div class="testimonial-item aos-init aos-animate" data-aos="zoom-in" data-aos-delay="300">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-m-8.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt in culpa.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>David Rodriguez</h5>
-                  <span>Software Engineer</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div><div class="swiper-slide swiper-slide-next" role="group" aria-label="5 / 5" style="width: 230px; margin-right: 30px;" data-swiper-slide-index="4">
-              <div class="testimonial-item aos-init aos-animate" data-aos="zoom-in" data-aos-delay="400">
-                <div class="testimonial-header">
-                  <img src="assets/img/person/person-f-6.webp" alt="Client" class="img-fluid" loading="lazy">
-                  <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                  </div>
-                </div>
-                <div class="testimonial-body">
-                  <p>Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud.</p>
-                </div>
-                <div class="testimonial-footer">
-                  <h5>Amanda Wilson</h5>
-                  <span>Creative Director</span>
-                  <div class="quote-icon">
-                    <i class="bi bi-chat-quote-fill"></i>
-                  </div>
-                </div>
-              </div>
-            </div></div>
-
-          <div class="swiper-navigation">
-            <div class="swiper-button-prev" tabindex="0" role="button" aria-label="Previous slide" aria-controls="swiper-wrapper-d104cdc74d2ab8a1c"></div>
-            <div class="swiper-button-next" tabindex="0" role="button" aria-label="Next slide" aria-controls="swiper-wrapper-d104cdc74d2ab8a1c"></div>
-          </div>
-
-        <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
-
-      </div>
-
-    </section><!-- /Testimonials Section -->
-
-    <!-- Stats Section -->
-    <section id="stats" class="stats section light-background">
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row align-items-center">
-          <div class="col-lg-4 aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
-            <div class="avatars d-flex align-items-center">
-              <img src="assets/img/person/person-m-2.webp" alt="Avatar 1" class="rounded-circle" loading="lazy">
-              <img src="assets/img/person/person-m-3.webp" alt="Avatar 2" class="rounded-circle" loading="lazy">
-              <img src="assets/img/person/person-f-5.webp" alt="Avatar 3" class="rounded-circle" loading="lazy">
-              <img src="assets/img/person/person-m-5.webp" alt="Avatar 4" class="rounded-circle" loading="lazy">
-            </div>
-          </div>
-
-          <div class="col-lg-8">
-            <div class="row counters">
-              <div class="col-md-4 aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
-                <h2><span data-purecounter-start="0" data-purecounter-end="185" data-purecounter-duration="0" class="purecounter">185</span>+</h2>
-                <p>Room Booking per year</p>
-              </div>
-
-              <div class="col-md-4 aos-init aos-animate" data-aos="fade-up" data-aos-delay="400">
-                <h2><span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="0" class="purecounter">32</span>K</h2>
-                <p>Followers on social Media</p>
-              </div>
-
-              <div class="col-md-4 aos-init aos-animate" data-aos="fade-up" data-aos-delay="500">
-                <h2><span data-purecounter-start="0" data-purecounter-end="128" data-purecounter-duration="0" class="purecounter">128</span>+</h2>
-                <p>Visitors half an year</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section><!-- /Stats Section -->
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing section">
-
-      <!-- Section Title -->
-      <div class="container section-title aos-init aos-animate" data-aos="fade-up">
-        <h2>Pricing</h2>
-        <p>See our Online Menu which will involve four sections as a summary of our weekly specials</p>
-      </div><!-- End Section Title -->
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4">
-          <!-- Basic Plan -->
-          <div class="col-lg-4 col-md-6 aos-init aos-animate" data-aos="zoom-in" data-aos-delay="200">
-            <div class="pricing-card">
-              <div class="plan-header">
-                <div class="plan-icon">
-                  <i class="bi bi-box"></i>
-                </div>
-                <h3>Starters</h3>
-                <p>For individuals just getting started</p>
-              </div>
-              <div class="plan-pricing">
-                <div class="price">
-                  <span class="currency">$</span>
-                  <span class="amount">12</span>
-                  <span class="period">/meal</span>
-                </div>
-              </div>
-              <div class="plan-features">
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> Creamy Zucchini Soup With Garlic Croutons</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Chicken Wings</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Crispy Calamari Rings</li>
-                </ul>
-              </div>
-              <div class="plan-cta">
-                <a href="#" class="btn-plan">Choose Starter</a>
-              </div>
-            </div>
-          </div><!-- End Basic Plan -->
-
-          <!-- Professional Plan -->
-          <div class="col-lg-4 col-md-6 aos-init aos-animate" data-aos="zoom-in" data-aos-delay="300">
-            <div class="pricing-card popular">
-              <div class="popular-tag">Most Popular</div>
-              <div class="plan-header">
-                <div class="plan-icon">
-                  <i class="bi bi-briefcase"></i>
-                </div>
-                <h3>Main Courses</h3>
-                <p>For small exotic meetings and seminars</p>
-              </div>
-              <div class="plan-pricing">
-                <div class="price">
-                  <span class="currency">$</span>
-                  <span class="amount">39</span>
-                  <span class="period">/meal</span>
-                </div>
-              </div>
-              <div class="plan-features">
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> Grilled Fillet Steak With Red Wine Mushroom Sauce</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Mediterranean Baked Fish with Choice of Starch</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Peri Peri Chicken</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Indian Rice with Chicken tomato sauce</li>
-                </ul>
-              </div>
-              <div class="plan-cta">
-                <a href="#" class="btn-plan">Choose Main Course</a>
-              </div>
-            </div>
-          </div><!-- End Professional Plan -->
-
-          <!-- Enterprise Plan -->
-          <div class="col-lg-4 col-md-6 aos-init aos-animate" data-aos="zoom-in" data-aos-delay="400">
-            <div class="pricing-card">
-              <div class="plan-header">
-                <div class="plan-icon">
-                  <i class="bi bi-building"></i>
-                </div>
-                <h3>Desserts</h3>
-                <p>Best for Kids when you are chilling under the hot sun</p>
-              </div>
-              <div class="plan-pricing">
-                <div class="price">
-                  <span class="currency">$</span>
-                  <span class="amount">79</span>
-                  <span class="period">/scoop</span>
-                </div>
-              </div>
-              <div class="plan-features">
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> Vanilla Ice Cream</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Strawberry Ice Cream</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Chocolate Ice Cream</li>
-                </ul>
-              </div>
-              <div class="plan-cta">
-                <a href="#" class="btn-plan">Choose Desserts</a>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="col-lg-4 col-md-6 aos-init aos-animate" data-aos="zoom-in" data-aos-delay="200">
-            <div class="pricing-card">
-              <div class="plan-header">
-                <div class="plan-icon">
-                  <i class="bi bi-box"></i>
-                </div>
-                <h3>Pizzas</h3>
-                <p>For individuals just getting started with your family</p>
-              </div>
-              <div class="plan-pricing">
-                <div class="price">
-                  <span class="currency">$</span>
-                  <span class="amount">13</span>
-                  <span class="period">/meal</span>
-                </div>
-              </div>
-              <div class="plan-features">
-                <ul>
-                  <li><i class="bi bi-check-circle-fill"></i> Sweet and savoury Pizza</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Salami Pizza</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Nyama Pizza</li>
-                  <li><i class="bi-bi-check-circle-fill"></i> Magharitta Pizza</li>
-                  <li><i class="bi-bi-check-circle-fill"></i> Rustique Pizza</li>
-                </ul>
-              </div>
-              <div class="plan-cta">
-                <a href="#" class="btn-plan">Choose Pizza</a>
-              </div>
-            </div>
-          </div><!-- End Enterprise Plan -->
-        </div>
-
-      </div>
-
-    </section><!-- /Pricing Section -->
-
-    <!-- Faq Section -->
-    <section id="faq" class="faq section">
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-between">
-          <div class="col-lg-8">
-
-            <div class="faq-list">
-              <div class="faq-item aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-                <h3>Vivamus suscipit tortor eget felis porttitor volutpat?</h3>
-                <div class="faq-content">
-                  <p>
-                    Nulla quis lorem ut libero malesuada feugiat. Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui. Curabitur aliquet quam id dui posuere blandit. Nulla porttitor accumsan tincidunt.
-                  </p>
-                </div>
-                <i class="bi bi-plus faq-toggle"></i>
-              </div><!-- End FAQ Item-->
-
-              <div class="faq-item aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
-                <h3>Curabitur aliquet quam id dui posuere blandit?</h3>
-                <div class="faq-content">
-                  <p>
-                    Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Donec velit neque, auctor sit amet aliquam vel, ullamcorper sit amet ligula. Proin eget tortor risus. Mauris blandit aliquet elit, eget tincidunt nibh pulvinar.
-                  </p>
-                </div>
-                <i class="bi bi-plus faq-toggle"></i>
-              </div><!-- End FAQ Item-->
-
-              <div class="faq-item aos-init aos-animate" data-aos="fade-up" data-aos-delay="300">
-                <h3>Sed porttitor lectus nibh ullamcorper sit amet?</h3>
-                <div class="faq-content">
-                  <p>
-                    Curabitur non nulla sit amet nisl tempus convallis quis ac lectus. Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Donec sollicitudin molestie malesuada. Vestibulum ac diam sit amet quam vehicula elementum.
-                  </p>
-                </div>
-                <i class="bi bi-plus faq-toggle"></i>
-              </div><!-- End FAQ Item-->
-
-              <div class="faq-item aos-init aos-animate" data-aos="fade-up" data-aos-delay="400">
-                <h3>Nulla quis lorem ut libero malesuada feugiat?</h3>
-                <div class="faq-content">
-                  <p>
-                    Donec sollicitudin molestie malesuada. Quisque velit nisi, pretium ut lacinia in, elementum id enim. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Donec velit neque, auctor sit amet aliquam vel.
-                  </p>
-                </div>
-                <i class="bi bi-plus faq-toggle"></i>
-              </div><!-- End FAQ Item-->
-
-              <div class="faq-item aos-init aos-animate" data-aos="fade-up" data-aos-delay="500">
-                <h3>Vestibulum ac diam sit amet quam vehicula elementum?</h3>
-                <div class="faq-content">
-                  <p>
-                    Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Donec velit neque, auctor sit amet aliquam vel, ullamcorper sit amet ligula.
-                  </p>
-                </div>
-                <i class="bi bi-plus faq-toggle"></i>
-              </div><!-- End FAQ Item-->
-
-            </div>
-
-          </div>
-
-          <div class="col-lg-4 aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
-            <div class="faq-card">
-              <i class="bi bi-chat-dots-fill"></i>
-              <h3>Can't find answer to your question?</h3>
-              <p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Donec velit neque, auctor sit amet aliquam vel, ullamcorper sit amet ligula. Vestibulum ac diam sit amet quam vehicula elementum sed sit amet dui. Curabitur aliquet quam id dui posuere blandit. Nulla quis lorem ut libero malesuada feugiat.</p>
-              <a href="#" class="btn btn-primary">Contact Us</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-    </section><!-- /Faq Section -->
-
-    <!-- Team Section -->
-    <section id="team" class="team section">
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="team-header aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
-          <div class="row align-items-center">
-            <div class="col-lg-6">
-              <h2>Our Professional Team</h2>
-              <p>Comprises of a team of professionals coupled together by a well structured recruitment personnel aimed and motivated at bringing you the best place to relax and enjoy your comfort in the heart of Laikipia County. Gender ratio consists of equal number of boys and girls</p>
-            </div>
-            <div class="col-lg-6 d-flex justify-content-lg-end">
-              <div class="team-controls">
-                <button class="team-control-btn team-prev" tabindex="0" aria-label="Previous slide" aria-controls="swiper-wrapper-576d55b68e21e0db"><i class="bi bi-chevron-left"></i></button>
-                <button class="team-control-btn team-next" tabindex="0" aria-label="Next slide" aria-controls="swiper-wrapper-576d55b68e21e0db"><i class="bi bi-chevron-right"></i></button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="team-slider swiper init-swiper aos-init swiper-initialized swiper-horizontal swiper-backface-hidden aos-animate" data-aos="fade-up" data-aos-delay="300">
-          <script type="application/json" class="swiper-config">
-            {
-              "loop": true,
-              "speed": 700,
-              "autoplay": {
-                "delay": 5000
-              },
-              "slidesPerView": 1,
-              "spaceBetween": 30,
-              "navigation": {
-                "nextEl": ".team-next",
-                "prevEl": ".team-prev"
-              },
-              "breakpoints": {
-                "576": {
-                  "slidesPerView": 2,
-                  "spaceBetween": 20
-                },
-                "992": {
-                  "slidesPerView": 3,
-                  "spaceBetween": 30
-                },
-                "1200": {
-                  "slidesPerView": 4,
-                  "spaceBetween": 30
-                }
-              }
-            }
-          </script>
-          <div class="swiper-wrapper" id="swiper-wrapper-576d55b68e21e0db" aria-live="off" style="transition-duration: 0ms; transform: translate3d(0px, 0px, 0px); transition-delay: 0ms;">
-
-            <!-- End slide item -->
-
-            <!-- End slide item -->
-
-            <!-- End slide item -->
-
-            <!-- End slide item -->
-
-            <!-- End slide item -->
-
-            <!-- End slide item -->
-
-          <div class="swiper-slide swiper-slide-active" role="group" aria-label="1 / 6" style="width: 220px; margin-right: 30px;" data-swiper-slide-index="0">
-              <div class="team-member">
-                <div class="member-image">
-                  <img src="assets/img/person/person-f-7.webp" class="img-fluid" alt="" loading="lazy">
-                  <div class="member-social">
-                    <a href="#"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#"><i class="bi bi-facebook"></i></a>
-                    <a href="#"><i class="bi bi-instagram"></i></a>
-                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                  </div>
-                </div>
-                <div class="member-content">
-                  <h3>Benson Kayd</h3>
-                  <span>Project Manager</span>
-                  <p>Good project administration manager aimed at providing the best client relationships</p>
-                </div>
-              </div>
-            </div><div class="swiper-slide swiper-slide-next" role="group" aria-label="2 / 6" style="width: 220px; margin-right: 30px;" data-swiper-slide-index="1">
-              <div class="team-member">
-                <div class="member-image">
-                  <img src="assets/img/person/person-m-3.webp" class="img-fluid" alt="" loading="lazy">
-                  <div class="member-social">
-                    <a href="#"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#"><i class="bi bi-facebook"></i></a>
-                    <a href="#"><i class="bi bi-instagram"></i></a>
-                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                  </div>
-                </div>
-                <div class="member-content">
-                  <h3>Ogalo the Gardener</h3>
-                  <span>Rooms Gardener</span>
-                  <p>Aimed at keeping Le Rustique's Serene environment clean  and attractive.</p>
-                </div>
-              </div>
-            </div><div class="swiper-slide" role="group" aria-label="3 / 6" style="width: 220px; margin-right: 30px;" data-swiper-slide-index="2">
-              <div class="team-member">
-                <div class="member-image">
-                  <img src="assets/img/person/person-f-5.webp" class="img-fluid" alt="" loading="lazy">
-                  <div class="member-social">
-                    <a href="#"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#"><i class="bi bi-facebook"></i></a>
-                    <a href="#"><i class="bi bi-instagram"></i></a>
-                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                  </div>
-                </div>
-                <div class="member-content">
-                  <h3>Albert Koskei</h3>
-                  <span>Food Chef &amp; Designer</span>
-                  <p>Deadly chef when it all comes to exotic and home local food to remind you of your heritage with a chew of your mouth.</p>
-                </div>
-              </div>
-            </div><div class="swiper-slide" role="group" aria-label="4 / 6" style="width: 220px; margin-right: 30px;" data-swiper-slide-index="3">
-              <div class="team-member">
-                <div class="member-image">
-                  <img src="assets/img/person/person-m-8.webp" class="img-fluid" alt="" loading="lazy">
-                  <div class="member-social">
-                    <a href="#"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#"><i class="bi bi-facebook"></i></a>
-                    <a href="#"><i class="bi bi-instagram"></i></a>
-                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                  </div>
-                </div>
-                <div class="member-content">
-                  <h3>Charles The Chef</h3>
-                  <span>Marketing Specialist</span>
-                  <p>Expert in consutlting about marketing growth and limitations when it comes to your food purchase designing the best menus for your pockets.</p>
-                </div>
-              </div>
-            </div><div class="swiper-slide" role="group" aria-label="5 / 6" style="width: 220px; margin-right: 30px;" data-swiper-slide-index="4">
-              <div class="team-member">
-                <div class="member-image">
-                  <img src="assets/img/person/person-f-9.webp" class="img-fluid" alt="" loading="lazy">
-                  <div class="member-social">
-                    <a href="#"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#"><i class="bi bi-facebook"></i></a>
-                    <a href="#"><i class="bi bi-instagram"></i></a>
-                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                  </div>
-                </div>
-                <div class="member-content">
-                  <h3>Samuel Kabatha</h3>
-                  <span>Lead Developer</span>
-                  <p>Computer and Business Analyst known for his big vision in financial and human management.</p>
-                </div>
-              </div>
-            </div><div class="swiper-slide" role="group" aria-label="6 / 6" style="width: 220px; margin-right: 30px;" data-swiper-slide-index="5">
-              <div class="team-member">
-                <div class="member-image">
-                  <img src="assets/img/person/person-m-12.webp" class="img-fluid" alt="" loading="lazy">
-                  <div class="member-social">
-                    <a href="#"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#"><i class="bi bi-facebook"></i></a>
-                    <a href="#"><i class="bi bi-instagram"></i></a>
-                    <a href="#"><i class="bi bi-linkedin"></i></a>
-                  </div>
-                </div>
-                <div class="member-content">
-                  <h3>Juliee!!!</h3>
-                  <span>Wash Up</span>
-                  <p>Turkana lady good at helping staff members achieve their job.</p>
-                </div>
-              </div>
-            </div></div>
-        <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span><span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
-
-      </div>
-    </section><!-- /Team Section -->
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section">
-      <!-- Section Title -->
-      <div class="container section-title aos-init aos-animate" data-aos="fade-up">
-        <h2>Contact</h2>
-        <p>Need to get to us, no need of stressing and get to our office through this website by using and filling the information below</p>
-      </div><!-- End Section Title -->
-
-      <div class="container aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
-        <div class="row">
-          <div class="col-lg-6 mb-5 aos-init aos-animate" data-aos="fade-right" data-aos-delay="200">
-            <div class="contact-info-section">
-              <div class="info-header">
-                <h3>Connect With Us</h3>
-                <p>Use the following information to get to us.</p>
-              </div>
-
-              <div class="contact-info-grid">
-                <div class="info-item aos-init aos-animate" data-aos="zoom-in" data-aos-delay="250">
-                  <div class="info-icon">
-                    <i class="bi bi-geo-alt-fill"></i>
-                  </div>
-                  <div class="info-content">
-                    <h5>Visit Our Office</h5>
-                    <p>1247 Along Mt.Kenya Road, Nanyuki, NY 10400</p>
-                  </div>
-                </div>
-
-                <div class="info-item aos-init aos-animate" data-aos="zoom-in" data-aos-delay="300">
-                  <div class="info-icon">
-                    <i class="bi bi-envelope-fill"></i>
-                  </div>
-                  <div class="info-content">
-                    <h5>Send Email</h5>
-                    <p>contactlerustique@gmail.com</p>
-                  </div>
-                </div>
-
-                <div class="info-item aos-init aos-animate" data-aos="zoom-in" data-aos-delay="350">
-                  <div class="info-icon">
-                    <i class="bi bi-telephone-fill"></i>
-                  </div>
-                  <div class="info-content">
-                    <h5>Call Direct</h5>
-                    <p>+254 7216 09601</p>
-                  </div>
-                </div>
-
-                <div class="info-item aos-init aos-animate" data-aos="zoom-in" data-aos-delay="400">
-                  <div class="info-icon">
-                    <i class="bi bi-clock-fill"></i>
-                  </div>
-                  <div class="info-content">
-                    <h5>Business Hours</h5>
-                    <p>Mon-Sat: 8AM - 9PM</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="social-contact aos-init aos-animate" data-aos="fade-up" data-aos-delay="450">
-                <h5>Follow Our Journey</h5>
-                <div class="social-icons">
-                  <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
-                  <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
-                  <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
-                  <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-  <div class="col-lg-6 aos-init aos-animate" data-aos="fade-left" data-aos-delay="200"><div class="chat-wrapper">
-
-    <!-- HEADER -->
-
-    <div class="chat-header">
-
-        <div class="header-left">
-
-            <div class="ai-avatar">
-                🤖
-            </div>
-
-            <div>
-
-                <div class="header-title">Le Rustique Bar Restaurant and accomodation</div>
-
-                <div class="header-status">
-                    <span id="connectionStatus" style="color: rgb(255, 180, 180);">● Offline</span>
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="header-user">
-
-            👤 <span id="userDisplay"></span>
-
-        </div>
-
-    </div>
-
-
-    <!-- MESSAGES -->
-
-    <div id="messages" class="messages"><div class="message-row sent"><div class="message-bubble"><div class="message-name">sam_kabz_</div><img class="chat-image" src="https://drive.google.com/uc?export=view&amp;id=1DqtfhH79b8pH34Drsn6ZNMPbvF8RxNex" alt="Image unavailable" loading="lazy" style="opacity: 0.5;"><div class="message-time">10:46 PM</div></div></div><div class="message-row"><div class="message-bubble"><div class="message-name">LIAM</div><div class="message-text">😂mic check one two</div><div class="message-time">10:48 PM</div></div></div><div class="message-row sent"><div class="message-bubble"><div class="message-name">sam_kabz_</div><img class="chat-image" src="https://drive.google.com/uc?export=view&amp;id=1rtmAgf5B0Y_rifj3ZU6hgXJ00Y8tDH54" alt="Image unavailable" loading="lazy" style="opacity: 0.5;"><div class="message-text">mic check one two over!</div><div class="message-time">10:48 PM</div></div></div><div class="message-row"><div class="message-bubble"><div class="message-name">LIAM</div><img class="chat-image" src="https://drive.google.com/thumbnail?id=1O9WxPTK7oWNZlubbqvBqi9a4dwzWuR7A&amp;sz=w1200" alt="Shared image" loading="lazy"><div class="message-time">11:27 PM</div></div></div><div class="message-row"><div class="message-bubble"><div class="message-name">LIAM</div><img class="chat-image" src="https://drive.google.com/thumbnail?id=13n4ik5DQs60H3ogZYGiNPHX8nUZW3cKX&amp;sz=w1200" alt="Shared image" loading="lazy"><div class="message-time">12:07 AM</div></div></div><div class="message-row"><div class="message-bubble"><div class="message-name">LIAM</div><div class="message-text">😀OOH IT WORKS!!</div><div class="message-time">12:08 AM</div></div></div><div class="message-row sent"><div class="message-bubble"><div class="message-name">sam_kabz_</div><img class="chat-image" src="https://drive.google.com/thumbnail?id=1x4LARCeYOzRaEqxD9u53joZOMzRQ6wk8&amp;sz=w1200" alt="Shared image" loading="lazy"><div class="message-time">12:08 AM</div></div></div><div class="message-row"><div class="message-bubble"><div class="message-name">sammy's nickname</div><img class="chat-image" src="https://drive.google.com/thumbnail?id=15jWva2p3Dbmy8FCddSzXpwteq47HY53u&amp;sz=w1200" alt="Shared image" loading="lazy"><div class="message-time">10:32 PM</div></div></div></div>
-
-
-    <!-- TYPING -->
-
-    <div id="typing" class="typing">
-
-        🤖 Youth Assistant is thinking
-        <span>•••</span>
-
-    </div>
-
-
-    <!-- AI PANEL -->
-
-    <div id="aiPanel" class="ai-panel">
-
-        <h6>
-            🤖 Youth Assistant
-        </h6>
-
-        <button class="ai-action" onclick="askAI('Summarize the conversation so far.')">
-
-            📝 Summarize conversation
-
-        </button>
-
-        <button class="ai-action" onclick="askAI('Give us a motivational message for the youth.')">
-
-            💡 Give motivation
-
-        </button>
-
-        <button class="ai-action" onclick="askAI('What important topics are people discussing?')">
-
-            🔎 Analyze discussion
-
-        </button>
-
-        <button class="ai-action" onclick="askAI('Suggest a positive youth activity for this week.')">
-
-            🎯 Suggest activity
-
-        </button>
-
-    </div>
-
-
-    <!-- IMAGE PREVIEW -->
-
-    <div id="preview" class="preview">
-
-        <img id="previewImage">
-
-        <span id="previewName" class="preview-name"></span>
-
-        <button onclick="removeAttachment()" class="btn btn-sm btn-danger float-end">
-
-            ×
-
-        </button>
-
-    </div>
-
-
-    <!-- EMOJI -->
-
-    <div id="emojiPanel" class="emoji-panel">
-
-        <span class="emoji" onclick="insertEmoji('😀')">😀</span>
-        <span class="emoji" onclick="insertEmoji('😂')">😂</span>
-        <span class="emoji" onclick="insertEmoji('😊')">😊</span>
-        <span class="emoji" onclick="insertEmoji('❤️')">❤️</span>
-        <span class="emoji" onclick="insertEmoji('🙏')">🙏</span>
-        <span class="emoji" onclick="insertEmoji('🔥')">🔥</span>
-        <span class="emoji" onclick="insertEmoji('🎉')">🎉</span>
-        <span class="emoji" onclick="insertEmoji('👍')">👍</span>
-        <span class="emoji" onclick="insertEmoji('🤣')">🤣</span>
-        <span class="emoji" onclick="insertEmoji('💯')">💯</span>
-        <span class="emoji" onclick="insertEmoji('🙌')">🙌</span>
-        <span class="emoji" onclick="insertEmoji('❤️')">❤️</span>
-
-    </div>
-
-
-    <!-- COMPOSER -->
-
-    <div class="composer">
-
-        <div class="composer-tools">
-
-            <!-- EMOJI -->
-
-            <button class="tool-btn" onclick="toggleEmoji()" title="Emoji">
-
-                😊
-
-            </button>
-
-
-            <!-- IMAGE -->
-
-            <button class="tool-btn" onclick="document.getElementById('imageInput').click()" title="Image">
-
-                <i class="bi bi-image"></i>
-
-            </button>
-
-            <input id="imageInput" type="file" accept="image/*" hidden="" onchange="handleImage(event)">
-
-
-            <!-- AI -->
-
-            <button class="tool-btn" onclick="toggleAIPanel()" title="AI Assistant">
-
-                🤖
-
-            </button>
-
-
-            <!-- INPUT -->
-
-            <input id="messageInput" class="message-input" type="text" placeholder="Message the community..." autocomplete="off">
-
-
-            <!-- SEND -->
-
-            <button id="sendButton" class="send-btn" onclick="sendMessage()">
-
-                <i class="bi bi-send-fill"></i>
-
-            </button>
-
-        </div>
-
-    </div>
-
-</div></div>
-
-          
-        </div>
-      </div>
-    </section><!-- /Contact Section -->
-
-  </main>
-
-  <footer id="footer" class="footer light-background">
-
-    <div class="footer-top">
-      <div class="container">
-        <div class="row gy-4">
-          <div class="col-lg-4 col-md-6 footer-about">
-            <a href="index.html" class="logo d-flex align-items-center">
-              <span class="sitename">Restaurant Bar &amp; accommodation</span>
-            </a>
-            <div class="footer-contact pt-3">
-              <p>Along Mt.Kenya Road</p>
-              <p>Nanyuki, NY 10400</p>
-              <p class="mt-3"><strong>Phone:</strong> <span>+254 7960 71670</span></p>
-              <p><strong>Email:</strong> <span>infolerustique@booking.com</span></p>
-            </div>
-          </div>
-
-          <div class="col-lg-2 col-md-3 footer-links">
-            <h4>Useful Links</h4>
-            <ul>
-              <li><a href="#">Home</a></li>
-              <li><a href="#">About us</a></li>
-              <li><a href="#">Services</a></li>
-              <li><a href="#">Terms of service</a></li>
-              <li><a href="#">Privacy policy</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-2 col-md-3 footer-links">
-            <h4>Our Services</h4>
-            <ul>
-              <li><a href="#">Bar</a></li>
-              <li><a href="#">Restaurant</a></li>
-              <li><a href="#">Spa</a></li>
-              <li><a href="#">Product Marketing</a></li>
-              <li><a href="#">accommodation</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-2 col-md-3 footer-links">
-            <h4>Hic solutasetp</h4>
-            <ul>
-              <li><a href="#">Molestiae accusamus iure</a></li>
-              <li><a href="#">Excepturi dignissimos</a></li>
-              <li><a href="#">Suscipit distinctio</a></li>
-              <li><a href="#">Dilecta</a></li>
-              <li><a href="#">Sit quas consectetur</a></li>
-            </ul>
-          </div>
-
-          <div class="col-lg-2 col-md-3 footer-links">
-            <h4>Nobis illum</h4>
-            <ul>
-              <li><a href="#">Ipsam</a></li>
-              <li><a href="#">Laudantium dolorum</a></li>
-              <li><a href="#">Dinera</a></li>
-              <li><a href="#">Trodelas</a></li>
-              <li><a href="#">Flexo</a></li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <div class="copyright text-center">
-      <div class="container d-flex flex-column flex-lg-row justify-content-center justify-content-lg-between align-items-center">
-
-        <div class="d-flex flex-column align-items-center align-items-lg-start">
-          <div>
-            © Copyright <strong><span>Le Rustique Bar and Restaurant</span></strong>. All Rights Reserved
-          </div>
-          <div class="credits">
-            <!-- All the links in the footer should remain intact. -->
-            <!-- You can delete the links only if you purchased the pro version. -->
-            <!-- Licensing information: https://bootstrapmade.com/license/ -->
-            <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/herobiz-bootstrap-business-template/ -->
-            Designed by <a href="https://nyotaprojectlaikipia2026cohort8.github.io/Best-Artworks-For-Kibz/">Best Place</a> | <a href="https://bootstrapmade.com/tools/">DevTools</a>
-          </div>
-        </div>
-
-        <div class="social-links order-first order-lg-last mb-3 mb-lg-0">
-          <a href=""><i class="bi bi-twitter-x"></i></a>
-          <a href=""><i class="bi bi-facebook"></i></a>
-          <a href=""><i class="bi bi-instagram"></i></a>
-          <a href=""><i class="bi bi-linkedin"></i></a>
-        </div>
-
-      </div>
-    </div>
-
-  </footer>
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script><style data-typed-js-cursor-css="true">
-        .typed-cursor{
-          opacity: 1;
-        }
-        .typed-cursor.typed-cursor--blink{
-          animation: typedjsBlink 0.7s infinite;
-          -webkit-animation: typedjsBlink 0.7s infinite;
-                  animation: typedjsBlink 0.7s infinite;
-        }
-        @keyframes typedjsBlink{
-          50% { opacity: 0.0; }
-        }
-        @-webkit-keyframes typedjsBlink{
-          0% { opacity: 1; }
-          50% { opacity: 0.0; }
-          100% { opacity: 1; }
-        }
-      </style><style data-typed-js-cursor-css="true">
-        .typed-cursor{
-          opacity: 1;
-        }
-        .typed-cursor.typed-cursor--blink{
-          animation: typedjsBlink 0.7s infinite;
-          -webkit-animation: typedjsBlink 0.7s infinite;
-                  animation: typedjsBlink 0.7s infinite;
-        }
-        @keyframes typedjsBlink{
-          50% { opacity: 0.0; }
-        }
-        @-webkit-keyframes typedjsBlink{
-          0% { opacity: 1; }
-          50% { opacity: 0.0; }
-          100% { opacity: 1; }
-        }
-      </style><style data-typed-js-cursor-css="true">
-        .typed-cursor{
-          opacity: 1;
-        }
-        .typed-cursor.typed-cursor--blink{
-          animation: typedjsBlink 0.7s infinite;
-          -webkit-animation: typedjsBlink 0.7s infinite;
-                  animation: typedjsBlink 0.7s infinite;
-        }
-        @keyframes typedjsBlink{
-          50% { opacity: 0.0; }
-        }
-        @-webkit-keyframes typedjsBlink{
-          0% { opacity: 1; }
-          50% { opacity: 0.0; }
-          100% { opacity: 1; }
-        }
-      </style><style data-typed-js-cursor-css="true">
-        .typed-cursor{
-          opacity: 1;
-        }
-        .typed-cursor.typed-cursor--blink{
-          animation: typedjsBlink 0.7s infinite;
-          -webkit-animation: typedjsBlink 0.7s infinite;
-                  animation: typedjsBlink 0.7s infinite;
-        }
-        @keyframes typedjsBlink{
-          50% { opacity: 0.0; }
-        }
-        @-webkit-keyframes typedjsBlink{
-          0% { opacity: 1; }
-          50% { opacity: 0.0; }
-          100% { opacity: 1; }
-        }
-      </style><style data-typed-js-cursor-css="true">
-        .typed-cursor{
-          opacity: 1;
-        }
-        .typed-cursor.typed-cursor--blink{
-          animation: typedjsBlink 0.7s infinite;
-          -webkit-animation: typedjsBlink 0.7s infinite;
-                  animation: typedjsBlink 0.7s infinite;
-        }
-        @keyframes typedjsBlink{
-          50% { opacity: 0.0; }
-        }
-        @-webkit-keyframes typedjsBlink{
-          0% { opacity: 1; }
-          50% { opacity: 0.0; }
-          100% { opacity: 1; }
-        }
-      </style><style data-typed-js-cursor-css="true">
-        .typed-cursor{
-          opacity: 1;
-        }
-        .typed-cursor.typed-cursor--blink{
-          animation: typedjsBlink 0.7s infinite;
-          -webkit-animation: typedjsBlink 0.7s infinite;
-                  animation: typedjsBlink 0.7s infinite;
-        }
-        @keyframes typedjsBlink{
-          50% { opacity: 0.0; }
-        }
-        @-webkit-keyframes typedjsBlink{
-          0% { opacity: 1; }
-          50% { opacity: 0.0; }
-          100% { opacity: 1; }
-        }
-      </style>
-
-
-
-</body></html>
+<body>
+<header>
+ <div class="logo">TEX<span>.</span></div>
+ <div class="status">● DIGITAL COMPANION ONLINE</div>
+</header>
+
+<main>
+<section class="intro">
+ <span class="tag">MEET YOUR DIGITAL GUIDE</span>
+ <h1>Howdy,<br>I'm <span>TEX.</span></h1>
+ <p>Your friendly digital companion. I'm here to welcome visitors, answer questions and make every interaction memorable.</p>
+ <button onclick="greet()">Meet TEX</button>
+ <button onclick="speak()">Hear my voice</button>
+</section>
+
+<section class="stage">
+ <div class="speech" id="speech">Howdy! I'm TEX. Welcome aboard, partner!</div>
+ <canvas id="avatar"></canvas>
+</section>
+</main>
+
+<section class="chat">
+ <div class="chat-head">🤠 TEX — Let's talk</div>
+ <div class="messages" id="messages">
+  <div class="msg">Howdy! What would you like to know?</div>
+ </div>
+ <form class="chat-form" onsubmit="sendMessage(event)">
+  <input id="question" placeholder="Say something to TEX..." autocomplete="off">
+  <button type="submit">Send</button>
+ </form>
+</section>
+
+<footer> T E X &nbsp; | &nbsp; YOUR DIGITAL COMPANION </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const canvas=document.getElementById('avatar');
+let scene,camera,renderer,head,hat,eyes=[];
+let mouseX=0,mouseY=0;
+let clock=new THREE.Clock();
+
+function material(color,roughness=.8){
+ return new THREE.MeshStandardMaterial({color,roughness});
+}
+function sphere(parent,x,y,z,sx,sy,sz,color){
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),material(color));
+ mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);
+ parent.add(mesh);return mesh;
+}
+function cylinder(parent,x,y,z,rt,rb,h,color){
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,32),material(color));
+ mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function build(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0xe9dcc4);
+ camera=new THREE.PerspectiveCamera(35,canvas.clientWidth/canvas.clientHeight,.1,100);
+ camera.position.set(0,1.5,7);
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.HemisphereLight(0xffffff,0x87613e,2));
+ const light=new THREE.DirectionalLight(0xffffff,2.5);
+ light.position.set(3,5,6);scene.add(light);
+
+ const tex=new THREE.Group();scene.add(tex);
+ // Body and neck
+ sphere(tex,0,-1.15,0,.83,1.05,.48,0x80502d);
+ cylinder(tex,0,-.25,0,.23,.25,.5,0x9c6238);
+ // Head
+ head=new THREE.Group();head.position.y=.55;tex.add(head);
+ sphere(head,0,0,0,.73,.91,.57,0x9b613c);
+ // Ears
+ sphere(head,-.72,.02,0,.17,.25,.12,0x9b613c);
+ sphere(head,.72,.02,0,.17,.25,.12,0x9b613c);
+ // Face details
+ sphere(head,-.27,.12,.49,.09,.12,.06,0xffffff);
+ sphere(head,.27,.12,.49,.09,.12,.06,0xffffff);
+ eyes=[];
+ eyes.push(sphere(head,-.27,.12,.545,.045,.07,.035,0x21150e));
+ eyes.push(sphere(head,.27,.12,.545,.045,.07,.035,0x21150e));
+ // Nose and smile
+ sphere(head,0,-.16,.55,.14,.10,.08,0x77432c);
+ const smile=new THREE.Mesh(new THREE.TorusGeometry(.19,.018,8,24,Math.PI),material(0x48291d));
+ smile.position.set(0,-.35,.52);smile.rotation.z=Math.PI;head.add(smile);
+ // Cowboy hat brim and crown
+ hat=new THREE.Group();head.add(hat);
+ const brim=new THREE.Mesh(new THREE.CylinderGeometry(.95,.95,.09,48),material(0x633b20));
+ brim.position.y=.78;hat.add(brim);
+ const crown=new THREE.Mesh(new THREE.CylinderGeometry(.43,.52,.57,32),material(0x80502d));
+ crown.position.y=1.08;hat.add(crown);
+ const top=new THREE.Mesh(new THREE.SphereGeometry(.43,32,16,0,Math.PI*2,0,Math.PI/2),material(0x80502d));
+ top.position.y=1.36;hat.add(top);
+ // Hat band
+ const band=new THREE.Mesh(new THREE.CylinderGeometry(.445,.50,.09,32),material(0xc39a53));
+ band.position.y=.91;hat.add(band);
+ // Shirt collar
+ sphere(tex,0,-.55,.36,.38,.20,.12,0xe1c99c);
+ // Arms
+ const arm1=cylinder(tex,-.83,-1.05,0,.16,.19,.9,0x80502d);
+ arm1.rotation.z=-.5;
+ const arm2=cylinder(tex,.83,-1.05,0,.16,.19,.9,0x80502d);
+ arm2.rotation.z=.5;
+ tex.position.y=.25;
+ window.texModel=tex;
+}
+function animate(){
+ requestAnimationFrame(animate);
+ if(!renderer)return;
+ const t=clock.getElapsedTime();
+ if(head){
+  head.rotation.y+=(mouseX*.35+Math.sin(t*.7)*.08-head.rotation.y)*.04;
+  head.rotation.x+=(mouseY*.15+Math.sin(t*1.2)*.025-head.rotation.x)*.04;
+  head.position.y=.55+Math.sin(t*1.8)*.025;
+ }
+ if(window.texModel)window.texModel.rotation.y=Math.sin(t*.45)*.045;
+ renderer.render(scene,camera);
+}
+function resize(){
+ if(!renderer)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);
+}
+window.addEventListener('resize',resize);
+window.addEventListener('pointermove',e=>{
+ mouseX=(e.clientX/innerWidth-.5)*2;
+ mouseY=(e.clientY/innerHeight-.5)*2;
+});
+try{
+ if(!window.THREE)throw Error('Three.js unavailable');
+ build();animate();
+}catch(e){
+ canvas.style.display='none';
+ document.querySelector('.stage').insertAdjacentHTML('beforeend',
+ '<div style="font-size:150px;text-align:center;padding-top:140px">🤠</div>');
+}
+function say(text){
+ document.getElementById('speech').textContent=text;
+}
+function greet(){say("Howdy, partner! Great to have you here. What can I help you discover?");}
+function speak(){
+ const text=document.getElementById('speech').textContent;
+ if(!('speechSynthesis' in window)){alert('Voice is not supported in this browser.');return;}
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang='en-KE';utterance.rate=.92;utterance.pitch=.9;
+ speechSynthesis.speak(utterance);
+}
+function sendMessage(e){
+ e.preventDefault();
+ const input=document.getElementById('question');
+ const value=input.value.trim();if(!value)return;
+ addMessage(value,'user');input.value='';
+ const q=value.toLowerCase();
+ let answer="That's a mighty fine question! I'm TEX, your digital guide. Tell me a little more and I'll do my best to help.";
+ if(q.includes('hello')||q.includes('hi')||q.includes('howdy'))answer="Howdy, partner! Welcome! It's great to meet you.";
+ else if(q.includes('your name'))answer="I'm TEX, your friendly digital companion!";
+ else if(q.includes('who are you'))answer="I'm TEX! I help welcome visitors and guide them around this experience.";
+ else if(q.includes('help'))answer="I'm here to welcome you, answer questions and guide you. What would you like to explore?";
+ else if(q.includes('thank'))answer="You're very welcome, partner!";
+ else if(q.includes('time'))answer="Time to make every moment count, partner!";
+ setTimeout(()=>{addMessage(answer,'bot');say(answer);},450);
+}
+function addMessage(text,type){
+ const box=document.getElementById('messages');
+ const div=document.createElement('div');
+ div.className='msg'+(type==='user'?' user':'');
+ div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
