@@ -1,0 +1,235 @@
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+(() => {
+  if (window.Samuel || document.getElementById("lr-samuel-companion")) return;
+
+  const css = `
+    #lr-samuel-companion{--status:#239b62;position:fixed;right:18px;bottom:12px;width:210px;z-index:99999;text-align:center;font-family:Arial,sans-serif;transition:opacity .25s}
+    #lr-samuel-companion canvas{display:block;width:210px;height:245px;cursor:pointer}
+    #lr-samuel-companion .lr-bubble{position:relative;margin-bottom:-5px;padding:12px;background:#fff;border:1px solid var(--status);border-radius:15px;box-shadow:0 5px 25px #0002;text-align:left;font-size:13px}
+    #lr-samuel-companion .lr-bubble strong{display:block;margin-bottom:5px;color:var(--status)}
+    #lr-samuel-companion .lr-bubble small{color:#65736a;line-height:1.5}
+    #lr-samuel-companion .lr-bubble:after{content:"";position:absolute;bottom:-7px;left:50%;width:12px;height:12px;background:#fff;border-right:1px solid var(--status);border-bottom:1px solid var(--status);transform:rotate(45deg)}
+    #lr-samuel-companion .lr-brand{margin-top:0;color:#64736a;font-size:10px;letter-spacing:2px;font-weight:bold}
+    #lr-samuel-companion .lr-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--status)}
+    @media(max-width:600px){#lr-samuel-companion{right:4px;transform:scale(.82);transform-origin:bottom right}}
+    @media(prefers-reduced-motion:reduce){#lr-samuel-companion{transition:none}}
+  `;
+  const style = document.createElement("style");
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  const root = document.createElement("aside");
+  root.id = "lr-samuel-companion";
+  root.setAttribute("aria-label", "Samuel website companion");
+  root.innerHTML = '<div class="lr-bubble" role="status" aria-live="polite"><strong id="lr-samuel-title">Samuel</strong><small id="lr-samuel-text">Hello! Welcome to Le Rustique.</small></div><canvas id="lr-samuel-canvas" width="420" height="490" aria-label="Animated 3D Samuel companion"></canvas><div class="lr-brand"><span class="lr-dot"></span>SAMUEL · YOUR COMPANION</div>';
+  document.body.appendChild(root);
+
+  const canvas = root.querySelector("canvas");
+  const title = root.querySelector("#lr-samuel-title");
+  const text = root.querySelector("#lr-samuel-text");
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 210 / 245, .1, 100);
+  camera.position.set(0, .1, 7);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(210, 245, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x625044, 2));
+  function addLight(color, intensity, x, y, z) {
+    const l = new THREE.DirectionalLight(color, intensity);
+    l.position.set(x, y, z);
+    scene.add(l);
+  }
+  addLight(0xffffff, 3, 3, 5, 5);
+  addLight(0xd7b58a, 2, -4, 2, 3);
+  addLight(0xffffff, 1, 0, -3, -3);
+
+  const material = (color, roughness = .7, metalness = 0) =>
+    new THREE.MeshStandardMaterial({ color, roughness, metalness });
+  const skin = material(0x874e31), skinLight = material(0xa66b49);
+  const hair = material(0x17120f), jacket = material(0x194d3b);
+  const shirt = material(0xf2eee3), black = material(0x171513);
+  const eyeWhite = material(0xfffdf7), iris = material(0x3d2418);
+  const gold = material(0xc9a13b, .35, .6);
+
+  function ball(parent, x, y, z, sx, sy, sz, mat) {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), mat);
+    mesh.position.set(x, y, z);
+    mesh.scale.set(sx, sy, sz);
+    parent.add(mesh);
+    return mesh;
+  }
+  function capsule(parent, x, y, z, r, length, mat) {
+    const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(r, length, 8, 20), mat);
+    mesh.position.set(x, y, z);
+    parent.add(mesh);
+    return mesh;
+  }
+
+  const character = new THREE.Group();
+  scene.add(character);
+  const body = new THREE.Group();
+  character.add(body);
+
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.68, .8, 8, 32), jacket);
+  torso.position.y = -1.05;
+  torso.scale.set(1.15, 1, .85);
+  body.add(torso);
+
+  const inner = new THREE.Mesh(new THREE.CylinderGeometry(.27, .34, .95, 32), shirt);
+  inner.position.set(0, -.9, .48);
+  body.add(inner);
+
+  const lapel1 = ball(body, -.25, -.66, .68, .17, .48, .055, shirt);
+  lapel1.rotation.z = -.28;
+  const lapel2 = ball(body, .25, -.66, .68, .17, .48, .055, shirt);
+  lapel2.rotation.z = .28;
+  [-.85, -1.05, -1.25].forEach(y => ball(body, 0, y, .76, .035, .035, .025, gold));
+
+  capsule(character, 0, -.15, 0, .21, .28, skin);
+  const head = new THREE.Group();
+  head.position.set(0, .68, .05);
+  character.add(head);
+
+  ball(head, 0, 0, 0, .62, .76, .49, skin);
+  ball(head, 0, -.35, .12, .46, .32, .40, skin);
+  ball(head, -.60, -.02, 0, .13, .20, .12, skin);
+  ball(head, .60, -.02, 0, .13, .20, .12, skin);
+  ball(head, 0, .55, -.015, .63, .33, .51, hair);
+
+  for (let i = 0; i < 17; i++) {
+    const a = i / 17 * Math.PI * 2;
+    ball(head, Math.cos(a) * .48, .67 + Math.sin(a) * .10, Math.sin(a) * .40, .105, .105, .105, hair);
+  }
+  for (let i = 0; i < 5; i++) ball(head, (i - 2) * .17, .78, .08, .10, .09, .12, hair);
+
+  const eyes = [];
+  for (const x of [-.22, .22]) {
+    const eye = ball(head, x, .12, .432, .115, .075, .055, eyeWhite);
+    ball(head, x, .12, .482, .045, .052, .025, iris);
+    ball(head, x, .12, .505, .021, .028, .014, black);
+    ball(head, x - .012, .14, .52, .012, .012, .008, eyeWhite);
+    eyes.push(eye);
+  }
+  for (const x of [-.22, .22]) {
+    const brow = ball(head, x, .27, .445, .145, .035, .05, hair);
+    brow.rotation.z = x < 0 ? -.10 : .10;
+  }
+  ball(head, 0, -.035, .49, .095, .17, .13, skinLight);
+  ball(head, 0, -.12, .49, .09, .06, .08, skin);
+
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(.13, .016, 10, 32, Math.PI), material(0x3a1e19));
+  smile.position.set(0, -.29, .433);
+  smile.rotation.z = Math.PI;
+  head.add(smile);
+
+  const arms = [];
+  for (const side of [-1, 1]) {
+    const arm = new THREE.Group();
+    arm.position.set(side * .67, -.65, 0);
+    character.add(arm);
+    const upper = capsule(arm, 0, -.30, 0, .17, .46, jacket);
+    upper.rotation.z = side * .13;
+    ball(arm, 0, -.69, .04, .14, .17, .13, skin);
+    arms.push(arm);
+  }
+  ball(character, .40, -.53, .71, .055, .055, .025, gold);
+
+  const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x239b62, transparent: true, opacity: .65 });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.02, .018, 12, 80), ringMaterial);
+  ring.position.set(0, -.03, -.48);
+  character.add(ring);
+
+  const particles = new THREE.Group();
+  scene.add(particles);
+  for (let i = 0; i < 12; i++) {
+    const p = new THREE.Mesh(new THREE.SphereGeometry(.025, 12, 12), ringMaterial);
+    const a = i / 12 * Math.PI * 2;
+    p.position.set(Math.cos(a) * 1.1, Math.sin(a) * 1.1, 0);
+    particles.add(p);
+  }
+
+  const configs = {
+    idle: { color: 0x239b62, title: "Samuel" },
+    success: { color: 0x239b62, title: "Operation successful" },
+    error: { color: 0xdc3535, title: "Attention required" },
+    login: { color: 0xc9a13b, title: "Welcome" },
+    award: { color: 0xc9a13b, title: "Achievement unlocked" }
+  };
+  let currentStatus = "idle";
+  function setStatus(status, message) {
+    const config = configs[status];
+    if (!config) return;
+    currentStatus = status;
+    root.style.setProperty("--status", "#" + config.color.toString(16).padStart(6, "0"));
+    title.textContent = config.title;
+    text.textContent = message || "Hello! Welcome to Le Rustique.";
+    ringMaterial.color.setHex(config.color);
+    head.rotation.z = status === "error" ? -.08 : (status === "success" || status === "award" ? .08 : 0);
+  }
+
+  window.Samuel = {
+    setStatus,
+    success: message => setStatus("success", message || "Everything went well!"),
+    error: message => setStatus("error", message || "Something needs attention."),
+    login: message => setStatus("login", message || "Welcome back!"),
+    award: message => setStatus("award", message || "Congratulations!"),
+    show: () => { root.style.display = "block"; },
+    hide: () => { root.style.display = "none"; }
+  };
+
+  let targetX = 0, targetY = 0, scrollMove = 0;
+  canvas.addEventListener("pointermove", event => {
+    const rect = canvas.getBoundingClientRect();
+    targetX = ((event.clientX - rect.left) / rect.width - .5) * .5;
+    targetY = ((event.clientY - rect.top) / rect.height - .5) * .25;
+  });
+  canvas.addEventListener("click", () => window.Samuel.setStatus("idle", "I am here to accompany you!"));
+
+  let previousScroll = window.scrollY;
+  window.addEventListener("scroll", () => {
+    const now = window.scrollY;
+    scrollMove = now > previousScroll ? 1 : -1;
+    previousScroll = now;
+  }, { passive: true });
+
+  const clock = new THREE.Clock();
+  let elapsed = 0, blinkAt = 3.5, blinkUntil = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    const delta = Math.min(clock.getDelta(), .05);
+    elapsed += delta;
+    character.position.y = Math.sin(elapsed * 1.7) * .045;
+    head.rotation.y += (targetX - head.rotation.y) * .035;
+    head.rotation.x += (targetY - head.rotation.x) * .035;
+    head.rotation.x += Math.sin(elapsed * .7) * .0002;
+    arms[0].rotation.z = Math.sin(elapsed * 1.3) * .035;
+    arms[1].rotation.z = -Math.sin(elapsed * 1.3) * .035;
+
+    if (elapsed >= blinkAt && elapsed >= blinkUntil) {
+      blinkUntil = elapsed + .14;
+      blinkAt = elapsed + 3.2 + Math.random() * 2;
+    }
+    const closed = elapsed < blinkUntil && blinkUntil > 0;
+    eyes.forEach(eye => { eye.scale.y = closed ? .008 : .075; });
+
+    ring.rotation.z = Math.sin(elapsed * .45) * .12;
+    ring.scale.setScalar(1 + Math.sin(elapsed * 2) * .018);
+    particles.rotation.z = elapsed * .15;
+    character.rotation.y += (scrollMove * .035 - character.rotation.y) * .025;
+    scrollMove *= .94;
+    renderer.render(scene, camera);
+  }
+  setStatus("idle", "Hello! Welcome to Le Rustique.");
+  animate();
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) renderer.setAnimationLoop(null);
+    else animate();
+  });
+})();
