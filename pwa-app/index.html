@@ -11,9 +11,24 @@
     <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%icons/icon.svg" />
     <title>Le Rustique | Bar, Restaurant & Accommodation</title>
+    <style>
+      #lr-tex-companion{position:fixed;right:18px;bottom:12px;width:210px;z-index:2147483000;text-align:center;font-family:Arial,sans-serif;pointer-events:auto}
+      #lr-tex-companion .lr-bubble{margin-bottom:-5px;padding:12px;background:#fff;border:1px solid #239b62;border-radius:15px;box-shadow:0 5px 25px #0002;text-align:left;font-size:13px}
+      #lr-tex-companion .lr-bubble strong{display:block;margin-bottom:5px;color:#239b62}
+      #lr-tex-companion .lr-bubble small{color:#65736a;line-height:1.5}
+      #lr-tex-companion .lr-tex-fallback{height:245px;display:flex;align-items:center;justify-content:center;font-size:150px;filter:drop-shadow(0 8px 8px #0003)}
+      #lr-tex-companion .lr-brand{margin-top:0;color:#64736a;font-size:10px;letter-spacing:2px;font-weight:bold}
+      @media(max-width:600px){#lr-tex-companion{right:4px;transform:scale(.82);transform-origin:bottom right}}
+    </style>
   </head>
   <body>
+    <aside id="lr-tex-companion" aria-label="TEX western website companion">
+      <div class="lr-bubble" role="status" aria-live="polite"><strong>TEX · Your Le Rustique guide</strong><small>Howdy! Welcome to Le Rustique. I’m here to help you explore.</small></div>
+      <div class="lr-tex-fallback" role="img" aria-label="TEX cowboy companion">🤠</div>
+      <div class="lr-brand">● TEX · YOUR WESTERN COMPANION</div>
+    </aside>
     <div id="root"></div>
+    <script type="module" src="%BASE_URL%avatar-companion.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
