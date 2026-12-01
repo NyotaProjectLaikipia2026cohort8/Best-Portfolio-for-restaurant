@@ -87,6 +87,16 @@ function initializeLeRustiqueOrdering() {
 /** Route from the existing doPost(): case 'createOrder': return jsonOutput(createOrderForCustomer_(data)); */
 function createOrderForCustomer_(data) {
   const customer = customerFromSession_(data);
+  const idempotencyKey = cleanText_(data.idempotencyKey, 80);
+  if (!/^[A-Za-z0-9_-]{16,80}$/.test(idempotencyKey)) {
+    throw new Error('A valid order submission key is required. Please refresh checkout and try again.');
+  }
+  const cache = CacheService.getScriptCache();
+  const cacheKey = 'lr_order_idem_' + sha256_(customer.id + ':' + idempotencyKey)
+    .replace(/[^A-Za-z0-9]/g, '').slice(0, 48);
+  const cached = cache.get(cacheKey);
+  if (cached) return JSON.parse(cached);
+
   enforceRateLimit_('order:' + customer.id, 8, 300);
   const phone = lrOrderPhone_(data.phone);
   const service = cleanText_(data.serviceType, 20) || 'dine-in';
@@ -95,24 +105,22 @@ function createOrderForCustomer_(data) {
   const incoming = Array.isArray(data.items) ? data.items : [];
   if (!incoming.length || incoming.length > 30) throw new Error('Your basket is empty or invalid.');
   const items = incoming.map(function(item) {
-    const id = cleanText_(item.id, 80);
-    const product = LR_ORDER.MENU[id];
-    const quantity = Number(item.quantity);
-    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 50) {
-      throw new Error('Your basket contains an invalid item or quantity.');
-    }
+    const id = cleanText_(item.id, 80), product = LR_ORDER.MENU[id], quantity = Number(item.quantity);
+    if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 50) throw new Error('Your basket contains an invalid item or quantity.');
     return {id:id, name:product.name, quantity:quantity, price:product.price, lineTotal:quantity * product.price};
   });
   const subtotal = items.reduce(function(sum, item) { return sum + item.lineTotal; }, 0);
   if (subtotal < 1 || subtotal > 100000) throw new Error('Order total is outside the permitted range.');
   const paymentMethod = cleanText_(data.paymentMethod, 24) || 'mpesa';
   if (['mpesa','samsung-pay','visa','debit-credit-card','binance','pay-at-restaurant'].indexOf(paymentMethod) < 0) throw new Error('Choose a valid payment preference.');
-  const orderId = 'LR-' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyMMdd-HHmmss') + '-' + Utilities.getUuid().slice(0,4).toUpperCase();
-  const now = new Date();
+
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const ss = getSpreadsheet_();
+    const cachedAgain = cache.get(cacheKey);
+    if (cachedAgain) return JSON.parse(cachedAgain);
+    const orderId = 'LR-' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyMMdd-HHmmss') + '-' + Utilities.getUuid().slice(0,4).toUpperCase();
+    const now = new Date(), ss = getSpreadsheet_();
     ss.getSheetByName(LR_ORDER.SHEETS.ORDERS).appendRow([
       orderId, now, customer.id, cellSafe_(customer.name), cellSafe_(customer.email), phone,
       service, cellSafe_(cleanText_(data.tableNumber, 30)), cleanText_(data.preferredTime, 40),
@@ -121,22 +129,16 @@ function createOrderForCustomer_(data) {
       'le-rustique-order-pwa'
     ]);
     items.forEach(function(item) {
-      ss.getSheetByName(LR_ORDER.SHEETS.ITEMS).appendRow([
-        orderId, item.id, item.name, item.quantity, item.price, item.lineTotal
-      ]);
+      ss.getSheetByName(LR_ORDER.SHEETS.ITEMS).appendRow([orderId, item.id, item.name, item.quantity, item.price, item.lineTotal]);
     });
     ss.getSheetByName(LR_ORDER.SHEETS.EVENTS).appendRow([
-      newId_('ORD-EVT'), orderId, now, customer.id, 'ORDER_RECEIVED', 'Customer submitted a pre-arrival booking request. Payment method is preference only; no payment collected.'
+      newId_('ORD-EVT'), orderId, now, customer.id, 'ORDER_RECEIVED',
+      'Customer submitted an itemised pre-arrival booking request. Payment is tracked separately.'
     ]);
-  } finally {
-    lock.releaseLock();
-  }
-  return {
-    success:true,
-    order:{id:orderId, customerId:customer.id, totalKes:subtotal, currency:'KES',
-      paymentStatus:'NOT_STARTED', orderStatus:'BOOKING_REQUESTED', paymentPreferenceOnly:true},
-    message:'Your order request has been received. The restaurant will confirm availability and payment instructions.'
-  };
+    const result = {success:true,order:{id:orderId,customerId:customer.id,totalKes:subtotal,currency:'KES',paymentStatus:'NOT_STARTED',orderStatus:'BOOKING_REQUESTED',paymentPreferenceOnly:paymentMethod!=='mpesa'}};
+    cache.put(cacheKey, JSON.stringify(result), 1800);
+    return result;
+  } finally { lock.releaseLock(); }
 }
 
 /** Authenticated order history for the currently registered customer. */
