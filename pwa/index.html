@@ -20,36 +20,8 @@
       #lr-tex-companion .lr-brand{margin-top:0;color:#64736a;font-size:10px;letter-spacing:2px;font-weight:bold}
       @media(max-width:600px){#lr-tex-companion{right:4px;transform:scale(.82);transform-origin:bottom right}}
     </style>
-    <script>
-      // Ensure returning visitors fetch the current app shell and service worker.
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", async () => {
-          try {
-            const registration = await navigator.serviceWorker.register(
-              "/Best-Portfolio-for-restaurant/pwa/sw.js",
-              {
-                scope: "/Best-Portfolio-for-restaurant/pwa/",
-                updateViaCache: "none"
-              }
-            );
-            if (navigator.serviceWorker.controller) {
-              let reloading = false;
-              navigator.serviceWorker.addEventListener("controllerchange", () => {
-                if (reloading) return;
-                reloading = true;
-                window.location.reload();
-              }, { once: true });
-            }
-            await registration.update();
-          } catch (error) {
-            console.error("Le Rustique service worker update failed:", error);
-          }
-        });
-      }
-    </script>
-    <script type="module" crossorigin src="/Best-Portfolio-for-restaurant/pwa/assets/index-xC--it2X.js"></script>
-    <script type="module" src="/Best-Portfolio-for-restaurant/pwa/avatar-companion.js"></script>
-    <link rel="stylesheet" crossorigin href="/Best-Portfolio-for-restaurant/pwa/assets/index--S0yI15j.css">
+    <script type="module" crossorigin src="/Best-Portfolio-for-restaurant/pwa/assets/index-C-TK0Fkz.js"></script>
+    <link rel="stylesheet" crossorigin href="/Best-Portfolio-for-restaurant/pwa/assets/index-BlemKg_E.css">
   </head>
   <body>
     <aside id="lr-tex-companion" aria-label="TEX western website companion">
