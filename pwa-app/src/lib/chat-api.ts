@@ -1,4 +1,5 @@
 export const API_URL = 'https://best-portfolio-for-restaurant.samterrencekabatha.workers.dev/api/v1/app';
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGUHLzhNbd7WYWWG';
 const ROOM_ID = 'general';
 
 export interface ChatSession { customerId: string; name: string; sessionToken: string }
@@ -49,7 +50,7 @@ function auth(session: ChatSession) {
 }
 
 export async function registerCustomer(input: {
-  name: string; email: string; consent: boolean;
+  name: string; email: string; consent: boolean; turnstileToken: string;
 }): Promise<ChatSession> {
   const result = await post<{ customer: { id: string; name: string }; sessionToken: string }>({
     action: 'registerCustomer', ...input,
@@ -62,20 +63,20 @@ export async function fetchMessages(session: ChatSession) {
   const result = await post<{ messages: ChatMessage[] }>({ action: 'getMessages', ...auth(session) });
   return result.messages || [];
 }
-export async function sendText(session: ChatSession, message: string) {
-  return post({ action: 'sendMessage', ...auth(session), message });
+export async function sendText(session: ChatSession, message: string, turnstileToken: string) {
+  return post({ action: 'sendMessage', ...auth(session), message, turnstileToken });
 }
-export async function uploadImage(session: ChatSession, file: File) {
+export async function uploadImage(session: ChatSession, file: File, turnstileToken: string) {
   const prepared = await prepareImage(file);
   const base64 = await blobToBase64(prepared);
   const result = await post<{ mediaId: string; fileName: string }>({
-    action: 'uploadMedia', ...auth(session),
+    action: 'uploadMedia', ...auth(session), turnstileToken,
     fileName: file.name, mimeType: prepared.type || 'image/jpeg', data: base64,
   });
   return result;
 }
-export async function sendImageMessage(session: ChatSession, mediaId: string) {
-  return post({ action: 'sendMessage', ...auth(session), mediaId, message: '' });
+export async function sendImageMessage(session: ChatSession, mediaId: string, turnstileToken: string) {
+  return post({ action: 'sendMessage', ...auth(session), mediaId, message: '', turnstileToken });
 }
 export async function fetchPrivateImage(session: ChatSession, mediaId: string): Promise<string> {
   const result = await post<{ data: string; mimeType: string }>({
@@ -83,9 +84,9 @@ export async function fetchPrivateImage(session: ChatSession, mediaId: string): 
   });
   return `data:${result.mimeType};base64,${result.data}`;
 }
-export async function askGuestAI(session: ChatSession, question: string, context: string) {
+export async function askGuestAI(session: ChatSession, question: string, context: string, turnstileToken: string) {
   return post<{ answer: string }>({
-    action: 'askAI', ...auth(session), question, context,
+    action: 'askAI', ...auth(session), question, context, turnstileToken,
   });
 }
 function blobToBase64(blob: Blob): Promise<string> {
