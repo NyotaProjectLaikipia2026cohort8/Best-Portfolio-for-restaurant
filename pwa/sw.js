@@ -1,4 +1,7 @@
+ upgrade/react-pwa
+const CACHE_NAME = 'le-rustique-pwa-shell-v6';
 const CACHE_NAME = 'le-rustique-pwa-shell-v5';
+ main
 const APP_SHELL = ['./', './manifest.webmanifest', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -37,8 +40,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+ upgrade/react-pwa
+  // Network-first for same-origin assets so a deployment cannot remain
+  // hidden behind an old cached JavaScript bundle.
   // Network-first for same-origin assets so updated JS/CSS bundles are not
   // trapped behind an old cache after a GitHub Pages deployment.
+ main
   event.respondWith(
     fetch(request).then((response) => {
       if (response.ok) {
