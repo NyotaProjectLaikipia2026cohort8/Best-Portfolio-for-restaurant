@@ -228,8 +228,4 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   setStatus("idle", "Hello! Welcome to Le Rustique.");
   animate();
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) renderer.setAnimationLoop(null);
-    else animate();
-  });
 })();
