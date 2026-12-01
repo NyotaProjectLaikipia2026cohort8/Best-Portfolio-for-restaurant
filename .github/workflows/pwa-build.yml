@@ -2,7 +2,7 @@ name: Build and publish Le Rustique PWA
 
 on:
   push:
-    branches: [upgrade/react-pwa]
+    branches: [upgrade/react-pwa, feature/le-rustique-samuel-companion]
     paths:
       - "pwa-app/**"
       - ".github/workflows/pwa-build.yml"
@@ -22,7 +22,7 @@ jobs:
       - name: Check out development branch
         uses: actions/checkout@v4
         with:
-          ref: upgrade/react-pwa
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Node.js
@@ -41,10 +41,11 @@ jobs:
       - name: Publish only the /pwa/ directory to the Pages branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          git fetch origin upgrade/react-pwa
-          git worktree add /tmp/le-rustique-pages origin/upgrade/react-pwa
+          git fetch origin "$BRANCH"
+          git worktree add /tmp/le-rustique-pages "origin/$BRANCH"
           mkdir -p /tmp/le-rustique-pages/pwa
           find /tmp/le-rustique-pages/pwa -mindepth 1 -maxdepth 1 -exec rm -rf {} +
           cp -R "${GITHUB_WORKSPACE}/pwa-app/dist/." /tmp/le-rustique-pages/pwa/
@@ -56,4 +57,4 @@ jobs:
             exit 0
           fi
           git -C /tmp/le-rustique-pages commit -m "Publish Le Rustique PWA under /pwa"
-          git -C /tmp/le-rustique-pages push origin HEAD:upgrade/react-pwa
+          git -C /tmp/le-rustique-pages push origin "HEAD:$BRANCH"
