@@ -9,7 +9,7 @@ for (const url of [
 }
 
 (() => {
-  if (window.TEX || document.getElementById("lr-tex-companion")) return;
+  if (window.TEX) return;
 
   const css = `
     #lr-tex-companion{--status:#239b62;position:fixed;right:18px;bottom:12px;width:210px;z-index:99999;text-align:center;font-family:Arial,sans-serif;transition:opacity .25s}
@@ -27,11 +27,11 @@ for (const url of [
   style.textContent = css;
   document.head.appendChild(style);
 
-  const root = document.createElement("aside");
+  const root = document.getElementById("lr-tex-companion") || document.createElement("aside");
   root.id = "lr-tex-companion";
   root.setAttribute("aria-label", "TEX western website companion");
   root.innerHTML = '<div class="lr-bubble" role="status" aria-live="polite"><strong id="lr-tex-title">TEX</strong><small id="lr-tex-text">Howdy! Welcome to Le Rustique.</small></div><canvas id="lr-tex-canvas" width="420" height="490" aria-label="Animated 3D TEX cowboy companion"></canvas><div class="lr-brand"><span class="lr-dot"></span>TEX · YOUR WESTERN COMPANION</div>';
-  document.body.appendChild(root);
+  if (!root.isConnected) document.body.appendChild(root);
 
   const canvas = root.querySelector("canvas");
   const title = root.querySelector("#lr-tex-title");
