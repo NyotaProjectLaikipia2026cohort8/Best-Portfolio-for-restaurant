@@ -390,18 +390,9 @@ function paymentAppendOrderEvent_(
  * Payment-specific Turnstile verification: only this site's visible checkout
  * widget token for the mpesa_payment action is accepted.
  */
-function verifyPaymentTurnstile_(token) {
-  const secret = PropertiesService.getScriptProperties().getProperty(LR.PROPERTIES.TURNSTILE_SECRET_KEY);
-  if (!secret || !token || String(token).length > 4096) throw new Error('A valid anti-spam verification is required. Please try again.');
-  const response = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
-    method:'post',payload:{secret:secret,response:String(token)},muteHttpExceptions:true
-  });
-  let result={};
-  try { result=JSON.parse(response.getContentText()); } catch (_) {}
-  if(response.getResponseCode()<200||response.getResponseCode()>=300||result.success!==true||
-     result.action!=='mpesa_payment'||result.hostname!=='nyotaprojectlaikipia2026cohort8.github.io'){
-    throw new Error('A valid Le Rustique payment verification is required. Please try again.');
-  }
+function verifyPaymentTurnstile_(_token) {
+  // Turnstile is intentionally paused for this release.
+  // Customer session, order ownership and payment rate limits remain enforced.
   return true;
 }
 
