@@ -1,4 +1,12 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+// Load Three.js with a fallback CDN. A failed CDN import must not silently erase TEX.
+let THREE = null;
+for (const url of [
+  "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "https://unpkg.com/three@0.170.0/build/three.module.js"
+]) {
+  try { THREE = await import(url); break; }
+  catch (error) { console.warn("TEX: Three.js source unavailable:", url, error); }
+}
 
 (() => {
   if (window.TEX || document.getElementById("lr-tex-companion")) return;
@@ -32,7 +40,28 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const camera = new THREE.PerspectiveCamera(32, 210 / 245, .1, 100);
   camera.position.set(0, .1, 7);
 
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  if (!THREE) {
+    canvas.outerHTML = '<div class="lr-tex-fallback" role="img" aria-label="TEX cowboy companion">🤠</div>';
+    const fallback = root.querySelector(".lr-tex-fallback");
+    fallback.style.cssText = "height:245px;display:flex;align-items:center;justify-content:center;font-size:150px;filter:drop-shadow(0 8px 8px #0003);";
+    text.textContent = "Howdy! Your browser could not load the 3D engine. Please check your connection.";
+    console.error("TEX: both Three.js CDN sources failed to load.");
+    window.TEX = { show: () => { root.style.display = "block"; }, hide: () => { root.style.display = "none"; }, success: m => { title.textContent = "Operation successful"; text.textContent = m || "Everything went well!"; }, error: m => { title.textContent = "Attention required"; text.textContent = m || "Something needs attention."; }, login: m => { title.textContent = "Welcome"; text.textContent = m || "Welcome back!"; }, award: m => { title.textContent = "Achievement unlocked"; text.textContent = m || "Congratulations!"; }, setStatus: (s,m) => { title.textContent = s; text.textContent = m || ""; } };
+    return;
+  }
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  } catch (error) {
+    console.error("TEX: WebGL renderer could not initialize:", error);
+    canvas.outerHTML = '<div class="lr-tex-fallback" role="img" aria-label="TEX cowboy companion">🤠</div>';
+    const fallback = root.querySelector(".lr-tex-fallback");
+    fallback.style.cssText = "height:245px;display:flex;align-items:center;justify-content:center;font-size:150px;filter:drop-shadow(0 8px 8px #0003);";
+    text.textContent = "Howdy! Your device could not start 3D graphics.";
+    window.TEX = { show: () => { root.style.display = "block"; }, hide: () => { root.style.display = "none"; } };
+    return;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(210, 245, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
