@@ -1,3 +1,4 @@
+(async () => {
 // Load Three.js with a fallback CDN. A failed CDN import must not silently erase TEX.
 let THREE = null;
 for (const url of [
@@ -267,5 +268,7 @@ for (const url of [
   }
   setStatus("idle", "Hello! Welcome to Le Rustique.");
   animate();
+
+})();
 
 })();
