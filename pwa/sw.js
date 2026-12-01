@@ -1,56 +1,51 @@
-const CACHE_NAME = "le-rustique-pwa-shell-v7";
-const APP_SHELL = ["./", "./manifest.webmanifest", "./icons/icon.svg"];
+const CACHE_NAME = 'le-rustique-pwa-shell-v6';
+const APP_SHELL = ['./', './manifest.webmanifest', './icons/icon.svg'];
 
-self.addEventListener("install", event => {
+self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
+      .then((cache) => cache.addAll(APP_SHELL))
       .then(() => self.skipWaiting())
   );
 });
 
-self.addEventListener("activate", event => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-      ))
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", event => {
+self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Do not cache API, Apps Script, Turnstile, or other cross-origin traffic.
-  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  // Never cache Apps Script, Turnstile, OpenAI, or other cross-origin/API traffic.
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  if (request.mode === "navigate") {
+  if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put("./", copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match("./"))
+      fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put('./', copy));
+        }
+        return response;
+      }).catch(() => caches.match('./'))
     );
     return;
   }
 
-  // Network-first keeps newly deployed JavaScript and CSS bundles current.
+  // Network-first for same-origin assets so a deployment cannot remain
+  // hidden behind an old cached JavaScript bundle.
   event.respondWith(
-    fetch(request)
-      .then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      })
-      .catch(() => caches.match(request))
+    fetch(request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+      }
+      return response;
+    }).catch(() => caches.match(request))
   );
 });
