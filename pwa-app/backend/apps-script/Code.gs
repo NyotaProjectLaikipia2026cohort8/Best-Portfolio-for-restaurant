@@ -218,37 +218,9 @@ function findRowByValue_(sheet, column, value) {
   return found ? found.getRow() : 0;
 }
 
-function verifyTurnstile_(token) {
-  const secret = PropertiesService.getScriptProperties()
-    .getProperty(LR.PROPERTIES.TURNSTILE_SECRET_KEY);
-  if (!secret) throw new Error('TURNSTILE_SECRET_KEY is not configured.');
-  if (!token || String(token).length > 4096) {
-    throw new Error('A valid anti-spam verification is required. Please try again.');
-  }
-
-  const response = UrlFetchApp.fetch(
-    'https://challenges.cloudflare.com/turnstile/v0/siteverify',
-    {
-      method: 'post',
-      payload: {
-        secret: secret,
-        response: String(token)
-      },
-      muteHttpExceptions: true
-    }
-  );
-
-  let result = {};
-  try {
-    result = JSON.parse(response.getContentText());
-  } catch (ignore) {
-    result = {};
-  }
-  if (response.getResponseCode() < 200 ||
-      response.getResponseCode() >= 300 ||
-      result.success !== true) {
-    throw new Error('A valid anti-spam verification is required. Please try again.');
-  }
+function verifyTurnstile_(_token) {
+  // Turnstile is paused for this release to remove the broken browser challenge.
+  // Customer session validation and per-customer rate limits remain enforced.
   return true;
 }
 
