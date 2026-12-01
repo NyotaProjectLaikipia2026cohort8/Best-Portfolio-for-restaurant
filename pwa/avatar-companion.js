@@ -36,10 +36,6 @@ for (const url of [
   const canvas = root.querySelector("canvas");
   const title = root.querySelector("#lr-tex-title");
   const text = root.querySelector("#lr-tex-text");
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 210 / 245, .1, 100);
-  camera.position.set(0, .1, 7);
-
   if (!THREE) {
     canvas.outerHTML = '<div class="lr-tex-fallback" role="img" aria-label="TEX cowboy companion">🤠</div>';
     const fallback = root.querySelector(".lr-tex-fallback");
@@ -49,6 +45,10 @@ for (const url of [
     window.TEX = { show: () => { root.style.display = "block"; }, hide: () => { root.style.display = "none"; }, success: m => { title.textContent = "Operation successful"; text.textContent = m || "Everything went well!"; }, error: m => { title.textContent = "Attention required"; text.textContent = m || "Something needs attention."; }, login: m => { title.textContent = "Welcome"; text.textContent = m || "Welcome back!"; }, award: m => { title.textContent = "Achievement unlocked"; text.textContent = m || "Congratulations!"; }, setStatus: (s,m) => { title.textContent = s; text.textContent = m || ""; } };
     return;
   }
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 210 / 245, .1, 100);
+  camera.position.set(0, .1, 7);
 
   let renderer;
   try {
